@@ -7,6 +7,7 @@ module IncidentIo
   module Models
     APIKeysCreatePayloadV1 = Model.define(
       comments: :string,
+      expires_at: :time,
       name: :string,
       role_names: [:string],
       team_ids: [:string],
@@ -17,6 +18,9 @@ module IncidentIo
       # @!attribute [r] comments
       #   Freeform notes about the API key
       #   @return [String, nil]
+      # @!attribute [r] expires_at
+      #   When the API key stops working
+      #   @return [Time, nil]
       # @!attribute [r] name
       #   Human-readable name for the new API key
       #   @return [String, nil]

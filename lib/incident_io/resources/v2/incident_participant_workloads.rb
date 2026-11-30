@@ -20,7 +20,7 @@ module IncidentIo
         # may still be filling. The metadata reports the time the figures are calculated up to.
         #
         # Workload for private incidents is only returned to API keys with the
-        # `incident_workloads.view_private` scope.
+        # `incident_workloads.view.private_incidents` scope.
         #
         # Endpoint: `GET /v2/incident_participant_workloads`. Scopes: incident_workloads.view.
         #
@@ -33,6 +33,48 @@ module IncidentIo
             "/v2/incident_participant_workloads",
             query: {incident_id:},
             model: Models::IncidentParticipantWorkloadsListResultV2,
+            request_options:
+          )
+        end
+
+        # List each user's workload on each incident, hour by hour, newest first
+        #
+        # List each user's workload on each incident, hour by hour, newest first.
+        #
+        # Each row is the time one user spent on one incident in one hour. Sum the rows to get any
+        # total you need, such as the time each person spent on incidents last month. Rows come
+        # newest first. To cover a period, set `before` to its end, then follow
+        # `pagination_meta.after` until you reach rows older than its start. A page can hold
+        # fewer rows than `page_size`, so keep following `after` until it is absent.
+        #
+        # Workload is calculated periodically, so values can lag real time and the most recent period
+        # may still be filling. The metadata reports the time the figures are calculated up to.
+        #
+        # Workload on private incidents is only included for API keys with the
+        # `incident_workloads.view.private_incidents` scope.
+        #
+        # Endpoint: `GET /v2/incident_participant_workload_hours`. Scopes: incident_workloads.view.
+        #
+        # @param page_size [Integer] Integer number of records to return.
+        # @param after [String] The cursor from a previous response's `pagination_meta.after`. Returns the rows older than that page.
+        # @param before [Time] Only return hours that start before this time.
+        # @param incident_id [String] Only return workload on this incident.
+        # @param user_id [String] Only return workload for this user.
+        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
+        # @return [IncidentIo::Pager<Models::IncidentParticipantWorkloadHourV2>]
+        def list_hours(
+          page_size: nil,
+          after: nil,
+          before: nil,
+          incident_id: nil,
+          user_id: nil,
+          request_options: {}
+        )
+          paginate(
+            "/v2/incident_participant_workload_hours",
+            items_key: "incident_participant_workload_hours",
+            query: {page_size:, after:, before:, incident_id:, user_id:},
+            model: Models::IncidentParticipantWorkloadHourV2,
             request_options:
           )
         end

@@ -29,7 +29,7 @@ module IncidentIo
       class AlertNotes < Resource
         # Add a note to an alert
         #
-        # Endpoint: `POST /v1/alert_notes`. Scopes: alerts.edit.
+        # Endpoint: `POST /v1/alert_notes`. Scopes: alert_notes.create.
         #
         # @param content [String] Markdown body of the note.
         # @param alert_group_id [String] ID of the alert group to add the note to. Provide exactly one of alert_id or alert_group_id.
@@ -49,7 +49,7 @@ module IncidentIo
 
         # Delete an alert note
         #
-        # Endpoint: `DELETE /v1/alert_notes/{id}`. Scopes: alerts.edit.
+        # Endpoint: `DELETE /v1/alert_notes/{id}`. Scopes: alert_notes.destroy.
         #
         # @param id [String] Unique identifier for the alert note.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -101,7 +101,7 @@ module IncidentIo
 
         # Replace the content of an alert note
         #
-        # Endpoint: `PUT /v1/alert_notes/{id}`. Scopes: alerts.edit.
+        # Endpoint: `PUT /v1/alert_notes/{id}`. Scopes: alert_notes.update.
         #
         # @param id [String] ID of the alert note.
         # @param content [String] Markdown body of the note.

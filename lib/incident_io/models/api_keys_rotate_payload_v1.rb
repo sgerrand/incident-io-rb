@@ -6,10 +6,14 @@
 module IncidentIo
   module Models
     APIKeysRotatePayloadV1 = Model.define(
+      expires_at: :time,
       grace_period_minutes: :integer
     )
 
     class APIKeysRotatePayloadV1
+      # @!attribute [r] expires_at
+      #   A new expiry for the API key
+      #   @return [Time, nil]
       # @!attribute [r] grace_period_minutes
       #   How many minutes to keep the old access token alive
       #   @return [Integer, nil]

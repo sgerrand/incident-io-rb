@@ -7,6 +7,7 @@ module IncidentIo
   module Models
     AlertSourceV2 = Model.define(
       alert_events_url: :string,
+      alertmanager_options: -> { AlertSourceAlertmanagerOptionsV2 },
       auto_resolve_incident_alerts: :boolean,
       auto_resolve_timeout_minutes: :integer,
       azure_devops_options: -> { AlertSourceAzureDevopsOptionsV2 },
@@ -29,6 +30,9 @@ module IncidentIo
       # @!attribute [r] alert_events_url
       #   URL that can be used to send alert events to this source
       #   @return [String, nil]
+      # @!attribute [r] alertmanager_options
+      #   The alertmanager_options field
+      #   @return [AlertSourceAlertmanagerOptionsV2, nil]
       # @!attribute [r] auto_resolve_incident_alerts
       #   Whether alerts from this source keep counting down to auto-resolve while…
       #   @return [Boolean, nil]

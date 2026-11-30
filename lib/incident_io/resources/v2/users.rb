@@ -40,7 +40,7 @@ module IncidentIo
 
         # List notification methods for a user
         #
-        # List notification methods for a user. Phone numbers are partially redacted unless the API key holds the notification_methods.view_unredacted scope.
+        # List notification methods for a user. Phone numbers are partially redacted unless the API key holds the unredacted_notification_methods.view scope.
         #
         # Endpoint: `GET /v2/users/{user_id}/notification_methods`. Scopes: notification_methods.view.
         #
@@ -59,7 +59,7 @@ module IncidentIo
 
         # List notification rules for a user
         #
-        # List notification rules for a user. Rules define how and when a user is notified for on-call pages. Only includes high_urgency and low_urgency rules; shift_changes rules are not returned.
+        # List notification rules for a user. Rules define how and when a user is notified for on-call pages. Each rule applies to pages at one interruption level, high or low. Only includes rules for pages; shift_changes rules are not returned.
         #
         # Endpoint: `GET /v2/users/{user_id}/notification_rules`. Scopes: notification_rules.view.
         #
@@ -72,6 +72,29 @@ module IncidentIo
             path("/v2/users/%s/notification_rules", user_id),
             unwrap: "notification_rules",
             model: [Models::OnCallNotificationRulePublicV2],
+            request_options:
+          )
+        end
+
+        # Sign a user out of everywhere they're logged in: dashboard, plus any mobile…
+        #
+        # Sign a user out of everywhere they're logged in: dashboard, plus any mobile app, desktop app, or MCP clients they've connected to via OAuth.
+        #
+        # This doesn't deactivate the user. They will be able to log back into those accounts, and it won't revoke any personal API keys they've created.
+        #
+        # This is useful in the case of a compromised device or as part of urgent user deactivation.
+        #
+        # Note that when a user is deactivated, all of this happens automatically without you having to take an explicit action.
+        #
+        # Endpoint: `POST /v2/users/{id}/actions/revoke_sessions`. Scopes: user_sessions.revoke.
+        #
+        # @param id [String] Unique identifier of the user.
+        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
+        # @return [nil]
+        def revoke_sessions(id, request_options: {})
+          request(
+            :post,
+            path("/v2/users/%s/actions/revoke_sessions", id),
             request_options:
           )
         end
@@ -113,7 +136,7 @@ module IncidentIo
 
         # Update a user's preferred paging provider
         #
-        # Endpoint: `POST /v2/users/{user_id}/paging_provider`. Scopes: users.preferred_paging_provider.edit.
+        # Endpoint: `POST /v2/users/{user_id}/paging_provider`. Scopes: users.update_preferred_paging_provider.
         #
         # @param user_id [String] The ID of the user to update.
         # @param preferred_escalation_provider [String] The preferred escalation provider for the user. One of: native, opsgenie, pagerduty, splunk_on_call.

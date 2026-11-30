@@ -7,6 +7,7 @@ module IncidentIo
   module Models
     GroupingSettingsV3 = Model.define(
       ai_enabled: :boolean,
+      ai_instructions: :string,
       enabled: :boolean,
       grouping_keys: [-> { GroupingKeyV3 }],
       window_seconds: :integer,
@@ -17,6 +18,9 @@ module IncidentIo
       # @!attribute [r] ai_enabled
       #   Use AI to group similar looking alerts
       #   @return [Boolean, nil]
+      # @!attribute [r] ai_instructions
+      #   Optional instructions the model follows when AI groups alerts on this route,…
+      #   @return [String, nil]
       # @!attribute [r] enabled
       #   Whether grouping is enabled
       #   @return [Boolean, nil]

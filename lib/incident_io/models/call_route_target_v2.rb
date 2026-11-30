@@ -28,7 +28,7 @@ module IncidentIo
       #   Whether a call route target is a user or a schedule One of: user, schedule
       #   @return [String, nil]
       # @!attribute [r] urgency
-      #   The urgency of this escalation path target One of: high, low
+      #   The interruption level we notify this target at: high or low One of: high, low
       #   @return [String, nil]
     end
   end

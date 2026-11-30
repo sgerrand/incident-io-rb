@@ -7,8 +7,9 @@ module IncidentIo
       extend Model::ClassMethods
       include Model::InstanceMethods
 
-      attr_reader base_role: RBACRoleV2?
-      attr_reader custom_roles: Array[RBACRoleV2]?
+      attr_reader base_role: AccessGroupV2?
+      # The custom access groups the user is in
+      attr_reader custom_roles: Array[AccessGroupV2]?
       # Email address of the user.
       attr_reader email: String?
       # Unique identifier of the user
@@ -24,8 +25,8 @@ module IncidentIo
       attr_reader slack_user_id: String?
 
       def self.new: (
-        ?base_role: RBACRoleV2?,
-        ?custom_roles: Array[RBACRoleV2]?,
+        ?base_role: AccessGroupV2?,
+        ?custom_roles: Array[AccessGroupV2]?,
         ?email: String?,
         ?id: String?,
         ?is_active: bool?,
@@ -37,8 +38,8 @@ module IncidentIo
       ) -> instance
 
       def initialize: (
-        ?base_role: RBACRoleV2?,
-        ?custom_roles: Array[RBACRoleV2]?,
+        ?base_role: AccessGroupV2?,
+        ?custom_roles: Array[AccessGroupV2]?,
         ?email: String?,
         ?id: String?,
         ?is_active: bool?,
@@ -50,8 +51,8 @@ module IncidentIo
       ) -> void
 
       def with: (
-        ?base_role: RBACRoleV2?,
-        ?custom_roles: Array[RBACRoleV2]?,
+        ?base_role: AccessGroupV2?,
+        ?custom_roles: Array[AccessGroupV2]?,
         ?email: String?,
         ?id: String?,
         ?is_active: bool?,

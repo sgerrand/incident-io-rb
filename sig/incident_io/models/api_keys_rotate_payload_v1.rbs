@@ -7,14 +7,24 @@ module IncidentIo
       extend Model::ClassMethods
       include Model::InstanceMethods
 
+      # A new expiry for the API key.
+      attr_reader expires_at: Time?
       # How many minutes to keep the old access token alive.
       attr_reader grace_period_minutes: Integer?
 
-      def self.new: (?grace_period_minutes: Integer?, ?raw: Hash[String, untyped]?) -> instance
+      def self.new: (
+        ?expires_at: Time?,
+        ?grace_period_minutes: Integer?,
+        ?raw: Hash[String, untyped]?
+      ) -> instance
 
-      def initialize: (?grace_period_minutes: Integer?, ?raw: Hash[String, untyped]?) -> void
+      def initialize: (
+        ?expires_at: Time?,
+        ?grace_period_minutes: Integer?,
+        ?raw: Hash[String, untyped]?
+      ) -> void
 
-      def with: (?grace_period_minutes: Integer?) -> instance
+      def with: (?expires_at: Time?, ?grace_period_minutes: Integer?) -> instance
 
       def self.from_api: (nil) -> nil
                        | (Hash[String, untyped] | APIKeysRotatePayloadV1) -> APIKeysRotatePayloadV1

@@ -10,6 +10,16 @@ module IncidentIo
           incident_id: String,
           ?request_options: request_options
         ) -> Models::IncidentParticipantWorkloadsListResultV2
+
+        # List each user's workload on each incident, hour by hour, newest first
+        def list_hours: (
+          ?page_size: Integer?,
+          ?after: String?,
+          ?before: (Time | String)?,
+          ?incident_id: String?,
+          ?user_id: String?,
+          ?request_options: request_options
+        ) -> Pager[Models::IncidentParticipantWorkloadHourV2]
       end
     end
   end
