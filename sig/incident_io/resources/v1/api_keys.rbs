@@ -12,6 +12,7 @@ module IncidentIo
           team_ids: Array[String],
           team_role_names: Array[String],
           ?comments: (String | NotGiven)?,
+          ?expires_at: (Time | String | NotGiven)?,
           ?request_options: request_options
         ) -> Models::APIKeysCreateResultV1
 
@@ -29,6 +30,7 @@ module IncidentIo
         def rotate: (
           String id,
           grace_period_minutes: Integer,
+          ?expires_at: (Time | String | NotGiven)?,
           ?request_options: request_options
         ) -> Models::APIKeysRotateResultV1
 

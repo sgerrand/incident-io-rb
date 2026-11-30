@@ -33,7 +33,7 @@ module IncidentIo
         #
         # Delete a secret, permanently removing its value. Fails if the secret is still referenced by a workflow.
         #
-        # Endpoint: `DELETE /v2/secrets/{id}`. Scopes: secrets.delete.
+        # Endpoint: `DELETE /v2/secrets/{id}`. Scopes: secrets.destroy.
         #
         # @param id [String] The secret's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -50,7 +50,7 @@ module IncidentIo
         #
         # List all secrets for this organisation. Returns metadata only, never values.
         #
-        # Endpoint: `GET /v2/secrets`. Scopes: secrets.view_metadata.
+        # Endpoint: `GET /v2/secrets`. Scopes: secrets.view.
         #
         # @param page_size [Integer] Integer number of records to return.
         # @param after [String] A secret's ID. This endpoint will return a list of secrets after this ID in relation to the API response order.
@@ -92,7 +92,7 @@ module IncidentIo
         #
         # Show a single secret's metadata, including its version history. Never returns values.
         #
-        # Endpoint: `GET /v2/secrets/{id}`. Scopes: secrets.view_metadata.
+        # Endpoint: `GET /v2/secrets/{id}`. Scopes: secrets.view.
         #
         # @param id [String] The secret's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.

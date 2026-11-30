@@ -26,22 +26,6 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::EscalationV2
 
-        # Create an escalation path
-        def create_path: (
-          name: String,
-          path: Array[Models::EscalationPathNodePayloadV2 | Hash[untyped, untyped]],
-          ?kind: (String | NotGiven)?,
-          ?param_bindings: (Hash[untyped, untyped] | NotGiven)?,
-          ?repeat_config: (Models::EscalationPathRepeatConfigV2 | Hash[untyped, untyped] | NotGiven)?,
-          ?team_ids: (Array[String] | NotGiven)?,
-          ?template_id: (String | NotGiven)?,
-          ?working_hours: (Array[Models::WeekdayIntervalConfigV2 | Hash[untyped, untyped]] | NotGiven)?,
-          ?request_options: request_options
-        ) -> Models::EscalationPathV2
-
-        # Archives an escalation path
-        def destroy_path: (String id, ?request_options: request_options) -> nil
-
         # List all escalations for your account
         def list: (
           ?page_size: Integer?,
@@ -55,13 +39,6 @@ module IncidentIo
           ?idempotency_key: Hash[untyped, untyped]?,
           ?request_options: request_options
         ) -> Pager[Models::EscalationV2]
-
-        # List all escalation paths in your account
-        def list_paths: (
-          ?page_size: Integer?,
-          ?after: String?,
-          ?request_options: request_options
-        ) -> Pager[Models::EscalationPathV2]
 
         # Reassign an escalation to a different escalation path or set of users
         def reassign_escalation: (
@@ -84,23 +61,6 @@ module IncidentIo
 
         # Show a specific escalation
         def show: (String id, ?request_options: request_options) -> Models::EscalationV2
-
-        # Show an escalation path
-        def show_path: (String id, ?request_options: request_options) -> Models::EscalationPathV2
-
-        # Updates an escalation path
-        def update_path: (
-          String id,
-          name: String,
-          path: Array[Models::EscalationPathNodePayloadV2 | Hash[untyped, untyped]],
-          ?kind: (String | NotGiven)?,
-          ?param_bindings: (Hash[untyped, untyped] | NotGiven)?,
-          ?repeat_config: (Models::EscalationPathRepeatConfigV2 | Hash[untyped, untyped] | NotGiven)?,
-          ?team_ids: (Array[String] | NotGiven)?,
-          ?template_id: (String | NotGiven)?,
-          ?working_hours: (Array[Models::WeekdayIntervalConfigV2 | Hash[untyped, untyped]] | NotGiven)?,
-          ?request_options: request_options
-        ) -> Models::EscalationPathV2
       end
     end
   end

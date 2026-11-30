@@ -9,6 +9,7 @@ module IncidentIo
       app: -> { OnCallNotificationRuleAppDetailsPublicV2 },
       delay_seconds: :integer,
       id: :string,
+      interruption_level: :string,
       method_target: -> { OnCallNotificationRuleMethodTargetPublicV2 },
       method_type: :string,
       phone: -> { OnCallNotificationRulePhoneDetailsPublicV2 },
@@ -25,6 +26,9 @@ module IncidentIo
       # @!attribute [r] id
       #   Unique identifier for this notification rule
       #   @return [String, nil]
+      # @!attribute [r] interruption_level
+      #   The interruption level of the pages this rule applies to: high or low
+      #   @return [String, nil]
       # @!attribute [r] method_target
       #   The method_target field
       #   @return [OnCallNotificationRuleMethodTargetPublicV2, nil]
@@ -35,7 +39,7 @@ module IncidentIo
       #   The phone field
       #   @return [OnCallNotificationRulePhoneDetailsPublicV2, nil]
       # @!attribute [r] rule_type
-      #   The urgency level this rule applies to One of: high_urgency, low_urgency
+      #   Deprecated: use interruption_level, which always has the same value
       #   @return [String, nil]
     end
   end

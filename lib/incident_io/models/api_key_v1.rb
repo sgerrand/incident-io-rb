@@ -9,6 +9,7 @@ module IncidentIo
       comments: :string,
       created_at: :time,
       creator: -> { ActorV1 },
+      expires_at: :time,
       id: :string,
       last_used_at: :time,
       name: :string,
@@ -28,6 +29,9 @@ module IncidentIo
       # @!attribute [r] creator
       #   The creator field
       #   @return [ActorV1, nil]
+      # @!attribute [r] expires_at
+      #   When this API key stops working
+      #   @return [Time, nil]
       # @!attribute [r] id
       #   Unique identifier for this API key
       #   @return [String, nil]

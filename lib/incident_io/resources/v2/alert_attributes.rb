@@ -12,7 +12,7 @@ module IncidentIo
       class AlertAttributes < Resource
         # Create a new alert attribute
         #
-        # Endpoint: `POST /v2/alert_attributes`. Scopes: alert_schema.update.
+        # Endpoint: `POST /v2/alert_attributes`. Scopes: alert_attributes.update.
         #
         # @param array [Boolean] Whether this attribute is an array.
         # @param name [String] Unique name of this attribute.
@@ -34,7 +34,7 @@ module IncidentIo
 
         # Destroy an alert attribute
         #
-        # Endpoint: `DELETE /v2/alert_attributes/{id}`. Scopes: alert_schema.update.
+        # Endpoint: `DELETE /v2/alert_attributes/{id}`. Scopes: alert_attributes.update.
         #
         # @param id [String] The ID of this attribute.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -49,7 +49,7 @@ module IncidentIo
 
         # List alert attributes
         #
-        # Endpoint: `GET /v2/alert_attributes`. Scopes: alert_schema.view.
+        # Endpoint: `GET /v2/alert_attributes`. Scopes: alert_attributes.view.
         #
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Array<Models::AlertAttributeV2>]
@@ -65,7 +65,7 @@ module IncidentIo
 
         # Show an alert attribute
         #
-        # Endpoint: `GET /v2/alert_attributes/{id}`. Scopes: alert_schema.view.
+        # Endpoint: `GET /v2/alert_attributes/{id}`. Scopes: alert_attributes.view.
         #
         # @param id [String] The ID of this attribute.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -82,7 +82,7 @@ module IncidentIo
 
         # Update an alert attribute
         #
-        # Endpoint: `PUT /v2/alert_attributes/{id}`. Scopes: alert_schema.update.
+        # Endpoint: `PUT /v2/alert_attributes/{id}`. Scopes: alert_attributes.update.
         #
         # @param id [String] The ID of this attribute.
         # @param array [Boolean] Whether this attribute is an array.

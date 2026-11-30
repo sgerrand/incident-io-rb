@@ -20,7 +20,7 @@ module IncidentIo
       #   Conditions a debrief must satisfy to be compliant
       #   @return [Array<ConditionGroupV2>, nil]
       # @!attribute [r] run_on_private_incidents
-      #   Requires the policies.run_on_private scope
+      #   Requires the policies.run.private_incidents scope
       #   @return [Boolean, nil]
     end
   end

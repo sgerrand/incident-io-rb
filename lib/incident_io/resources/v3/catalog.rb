@@ -28,11 +28,32 @@ module IncidentIo
       # It can be used to sync catalog data from sources like local files or GitHub and push
       # them into the incident.io catalog without having to directly interact with our public API.
       class Catalog < Resource
+        # Archive up to 250 entries of one catalog type in a single request
+        #
+        # Archive up to 250 entries of one catalog type in a single request. This has the same effect as deleting each entry individually. This operation is atomic: if the request fails, no entries are archived.
+        #
+        # Entries that don't exist, are already archived, or belong to a different catalog type are skipped and don't fail the request. If any of the entries set attributes that you don't have permission to clear, the request fails with a 403 that lists those entries, and no entries are archived.
+        #
+        # Endpoint: `POST /v3/catalog_entries/actions/bulk_archive`. Scopes: catalog_entries.destroy.
+        #
+        # @param catalog_type_id [String] The ID of the catalog type that the entries belong to.
+        # @param entry_ids [Array<String>] The IDs of the entries to archive. Maximum 250 entries per request.
+        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
+        # @return [nil]
+        def bulk_archive_entries(catalog_type_id:, entry_ids:, request_options: {})
+          request(
+            :post,
+            "/v3/catalog_entries/actions/bulk_archive",
+            body: given({catalog_type_id:, entry_ids:}),
+            request_options:
+          )
+        end
+
         # Update multiple catalog entries in a single operation
         #
         # Update multiple catalog entries in a single operation. You can update up to 250 entries at once. This operation is atomic - either all entries are updated successfully, or none are updated.
         #
-        # Endpoint: `POST /v3/catalog_entries/actions/bulk_update`. Scopes: catalog_entries.edit.
+        # Endpoint: `POST /v3/catalog_entries/actions/bulk_update`. Scopes: catalog_entries.update.
         #
         # @param catalog_type_id [String] The unique identifier of the catalog type containing the entries.
         # @param entries [Array<Models::PartialEntryPayloadV3, Hash>] A list of entries to update with their new values. Maximum 250 entries per request.
@@ -265,12 +286,13 @@ module IncidentIo
 
         # Updates an existing catalog entry
         #
-        # Endpoint: `PUT /v3/catalog_entries/{id}`. Scopes: catalog_entries.edit.
+        # Endpoint: `PUT /v3/catalog_entries/{id}`. Scopes: catalog_entries.update.
         #
         # @param id [String] ID of this catalog entry.
         # @param attribute_values [Hash{String => Models::CatalogEngineParamBindingPayloadV3}] Values of this entry.
         # @param name [String] Name is the human readable name of this entry.
         # @param aliases [Array<String>] Optional aliases that can be used to reference this entry.
+        # @param custom_aliases [Array<String>] Aliases your organisation has added to an entry of a catalog type that incident.io syncs, such as a schedule or escalation path, which you can't change aliases on directly. Syncs keep them, and they are also listed in aliases. When you update an entry, omit this or send null to keep its current custom aliases, send an empty list to clear them, or send a list to replace them.
         # @param external_id [String] An optional alternative ID for this entry, which is ensured to be unique for the type.
         # @param rank [Integer] When catalog type is ranked, this is used to help order things.
         # @param update_attributes [Array<String>] If provided, only update these attribute_values keys. If not provided, update all attribute values. If you specify an attribute key that's not in your payload, the associated attribute value will be cleared.
@@ -281,6 +303,7 @@ module IncidentIo
           attribute_values:,
           name:,
           aliases: NOT_GIVEN,
+          custom_aliases: NOT_GIVEN,
           external_id: NOT_GIVEN,
           rank: NOT_GIVEN,
           update_attributes: NOT_GIVEN,
@@ -289,7 +312,15 @@ module IncidentIo
           request(
             :put,
             path("/v3/catalog_entries/%s", id),
-            body: given({aliases:, attribute_values:, external_id:, name:, rank:, update_attributes:}),
+            body: given({
+              aliases:,
+              attribute_values:,
+              custom_aliases:,
+              external_id:,
+              name:,
+              rank:,
+              update_attributes:
+            }),
             model: Models::CatalogUpdateEntryResultV3,
             request_options:
           )
@@ -299,7 +330,7 @@ module IncidentIo
         #
         # Updates an existing catalog type. The schema must be updated using the UpdateTypeSchema endpoint.
         #
-        # Endpoint: `PUT /v3/catalog_types/{id}`. Scopes: catalog_types.edit.
+        # Endpoint: `PUT /v3/catalog_types/{id}`. Scopes: catalog_types.update.
         #
         # @param id [String] ID of this catalog type.
         # @param description [String] Human readble description of this type.
@@ -360,7 +391,7 @@ module IncidentIo
         # By allowing the creation of types without a schema, they can be created in any order, but it
         # means that you need to make a separate call to this endpoint to update the schema.
         #
-        # Endpoint: `POST /v3/catalog_types/{id}/actions/update_schema`. Scopes: catalog_types.edit.
+        # Endpoint: `POST /v3/catalog_types/{id}/actions/update_schema`. Scopes: catalog_types.update.
         #
         # @param id [String] ID of this catalog type.
         # @param attributes [Array<Models::CatalogTypeAttributePayloadV3, Hash>]

@@ -10,7 +10,7 @@ module IncidentIo
       class IncidentTemplates < Resource
         # Create an incident template
         #
-        # Endpoint: `POST /v1/incident_templates`. Scopes: incident_template.create.
+        # Endpoint: `POST /v1/incident_templates`. Scopes: incident_templates.create.
         #
         # @param name [String] The name of this incident template, for the user's reference.
         # @param template [Models::IncidentTemplateConfigPayloadV1, Hash]
@@ -32,7 +32,7 @@ module IncidentIo
         #
         # Archive an incident template. Fails if the template is still referenced by an alert route.
         #
-        # Endpoint: `DELETE /v1/incident_templates/{id}`. Scopes: incident_template.destroy.
+        # Endpoint: `DELETE /v1/incident_templates/{id}`. Scopes: incident_templates.destroy.
         #
         # @param id [String] The incident template's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -84,7 +84,7 @@ module IncidentIo
         #
         # Update an incident template. This is a full replacement: any field not supplied is cleared.
         #
-        # Endpoint: `PUT /v1/incident_templates/{id}`. Scopes: incident_template.update.
+        # Endpoint: `PUT /v1/incident_templates/{id}`. Scopes: incident_templates.update.
         #
         # @param id [String] The incident template's ID.
         # @param name [String] The name of this incident template, for the user's reference.

@@ -11,7 +11,7 @@ module IncidentIo
       attr_reader due_date_config: PolicyDueDateConfigV2?
       # Conditions a follow-up must satisfy to be compliant, e.g.
       attr_reader requirements: Array[ConditionGroupV2]?
-      # Requires the policies.run_on_private scope
+      # Requires the policies.run.private_incidents scope
       attr_reader run_on_private_incidents: bool?
 
       def self.new: (
