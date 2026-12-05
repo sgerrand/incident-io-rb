@@ -8,7 +8,7 @@ group :development, :test do
   gem "rbs", "~> 4.2", require: false
   gem "rspec", "~> 3.13"
   gem "simplecov", "~> 1.3", require: false
-  gem "webmock", "~> 3.23"
+  gem "webmock", "~> 4.0"
 end
 
 # Type checking needs Ruby 3.3+ and many gems, so CI only installs it for
