@@ -5,7 +5,8 @@ module IncidentIo
   module Resources
     module V2
       class EscalationPathTemplates < Resource
-        # Create a new escalation path template
+        # Deprecated: use <code>POST /v3/escalation_path_templates</code> instead
+        # @deprecated Use `client.escalation_path_templates.create` instead.
         def create: (
           name: String,
           path: Array[Models::EscalationPathTemplateNodePayloadV2 | Hash[untyped, untyped]],
@@ -17,10 +18,12 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::EscalationPathTemplateV2
 
-        # Archives a particular escalation path template
+        # Deprecated: use <code>DELETE /v3/escalation_path_templates/{id}</code> instead
+        # @deprecated Use `client.escalation_path_templates.destroy` instead.
         def destroy: (String id, ?request_options: request_options) -> nil
 
-        # List active escalation path templates
+        # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead
+        # @deprecated Use `client.escalation_path_templates.list` instead.
         def list: (
           ?page_size: Integer?,
           ?after: String?,
@@ -28,10 +31,12 @@ module IncidentIo
           ?request_options: request_options
         ) -> Pager[Models::EscalationPathTemplateV2]
 
-        # Show a particular escalation path template
+        # Deprecated: use <code>GET /v3/escalation_path_templates/{id}</code> instead
+        # @deprecated Use `client.escalation_path_templates.show` instead.
         def show: (String id, ?request_options: request_options) -> Models::EscalationPathTemplateV2
 
-        # Update a particular escalation path template
+        # Deprecated: use <code>PUT /v3/escalation_path_templates/{id}</code> instead
+        # @deprecated Use `client.escalation_path_templates.update` instead.
         def update: (
           String id,
           name: String,

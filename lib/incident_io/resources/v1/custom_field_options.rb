@@ -17,7 +17,7 @@ module IncidentIo
         #
         # Create a custom field option. If the sort key is not supplied, it'll default to 1000, so the option appears near the end of the list.
         #
-        # Endpoint: `POST /v1/custom_field_options`. Scopes: organisation_settings.update.
+        # Endpoint: `POST /v1/custom_field_options`. Scopes: custom_fields.update.
         #
         # @param custom_field_id [String] ID of the custom field this option belongs to.
         # @param value [String] Human readable name for the custom field option. Values must not start or end with whitespace, or contain tabs or newlines.
@@ -37,7 +37,7 @@ module IncidentIo
 
         # Delete a custom field option
         #
-        # Endpoint: `DELETE /v1/custom_field_options/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `DELETE /v1/custom_field_options/{id}`. Scopes: custom_fields.update.
         #
         # @param id [String] Unique identifier for the custom field option.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -88,7 +88,7 @@ module IncidentIo
 
         # Update a custom field option
         #
-        # Endpoint: `PUT /v1/custom_field_options/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `PUT /v1/custom_field_options/{id}`. Scopes: custom_fields.update.
         #
         # @param id [String] Unique identifier for the custom field option.
         # @param sort_key [Integer] Sort key used to order the custom field options correctly.

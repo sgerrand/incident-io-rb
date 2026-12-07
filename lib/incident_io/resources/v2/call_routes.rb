@@ -15,16 +15,22 @@ module IncidentIo
       #
       # List and edit call routes here. Create and delete them in the dashboard.
       class CallRoutes < Resource
-        # Allow a number to call this route
+        # Deprecated: use <code>POST…
+        #
+        # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/allowed_callers</code> instead.
+        #
+        # Allow a number to call this route.
         #
         # Endpoint: `POST /v2/call_routes/{call_route_id}/allowed_callers`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.create_allowed_caller` instead.
         # @param call_route_id [String] The call route to allow this number to call.
         # @param phone_number [String] The number to allow, in international format.
         # @param name [String] Label for whose number this is.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteAllowedCallerV2]
         def create_allowed_caller(call_route_id, phone_number:, name: NOT_GIVEN, request_options: {})
+          deprecated!("client.v2.call_routes.create_allowed_caller", "client.call_routes.create_allowed_caller")
           request(
             :post,
             path("/v2/call_routes/%s/allowed_callers", call_route_id),
@@ -35,7 +41,9 @@ module IncidentIo
           )
         end
 
-        # Add an option to a call route's phone-tree menu
+        # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/options</code>…
+        #
+        # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/options</code> instead.
         #
         # Add an option to a call route's phone-tree menu.
         #
@@ -46,6 +54,7 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/call_routes/{call_route_id}/options`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.create_option` instead.
         # @param call_route_id [String] The call route to add this option to.
         # @param digit [String] The keypad digit a caller presses to choose this option One of: 1, 2, 3, 4, 5, 6, 7, 8, 9.
         # @param path [Array<Models::CallRoutePathNodePayloadV2, Hash>] Who to page when a caller chooses this option.
@@ -53,6 +62,7 @@ module IncidentIo
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteOptionV2]
         def create_option(call_route_id, digit:, path:, prompt:, request_options: {})
+          deprecated!("client.v2.call_routes.create_option", "client.call_routes.create_option")
           request(
             :post,
             path("/v2/call_routes/%s/options", call_route_id),
@@ -63,7 +73,9 @@ module IncidentIo
           )
         end
 
-        # Stop allowing a number to call this route
+        # Deprecated: use <code>DELETE…
+        #
+        # Deprecated: use <code>DELETE /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.
         #
         # Stop allowing a number to call this route.
         #
@@ -72,11 +84,13 @@ module IncidentIo
         #
         # Endpoint: `DELETE /v2/call_routes/{call_route_id}/allowed_callers/{id}`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.destroy_allowed_caller` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The allowed caller's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [nil]
         def destroy_allowed_caller(call_route_id, id, request_options: {})
+          deprecated!("client.v2.call_routes.destroy_allowed_caller", "client.call_routes.destroy_allowed_caller")
           request(
             :delete,
             path("/v2/call_routes/%s/allowed_callers/%s", call_route_id, id),
@@ -84,7 +98,9 @@ module IncidentIo
           )
         end
 
-        # Remove an option from a call route's phone-tree menu
+        # Deprecated: use <code>DELETE…
+        #
+        # Deprecated: use <code>DELETE /v3/call_routes/{call_route_id}/options/{id}</code> instead.
         #
         # Remove an option from a call route's phone-tree menu.
         #
@@ -93,11 +109,13 @@ module IncidentIo
         #
         # Endpoint: `DELETE /v2/call_routes/{call_route_id}/options/{id}`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.destroy_option` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The option's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [nil]
         def destroy_option(call_route_id, id, request_options: {})
+          deprecated!("client.v2.call_routes.destroy_option", "client.call_routes.destroy_option")
           request(
             :delete,
             path("/v2/call_routes/%s/options/%s", call_route_id, id),
@@ -105,15 +123,21 @@ module IncidentIo
           )
         end
 
-        # List all call routes for this organisation
+        # Deprecated: use <code>GET /v3/call_routes</code> instead
+        #
+        # Deprecated: use <code>GET /v3/call_routes</code> instead.
+        #
+        # List all call routes for this organisation.
         #
         # Endpoint: `GET /v2/call_routes`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.list` instead.
         # @param page_size [Integer] Integer number of records to return.
         # @param after [String] A call route's ID. This endpoint will return a list of call routes after this ID in relation to the API response order.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [IncidentIo::Pager<Models::CallRouteV2>]
         def list(page_size: nil, after: nil, request_options: {})
+          deprecated!("client.v2.call_routes.list", "client.call_routes.list")
           paginate(
             "/v2/call_routes",
             items_key: "call_routes",
@@ -123,14 +147,20 @@ module IncidentIo
           )
         end
 
-        # List the numbers allowed to call a route
+        # Deprecated: use <code>GET…
+        #
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/allowed_callers</code> instead.
+        #
+        # List the numbers allowed to call a route.
         #
         # Endpoint: `GET /v2/call_routes/{call_route_id}/allowed_callers`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.list_allowed_callers` instead.
         # @param call_route_id [String] The call route's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Array<Models::CallRouteAllowedCallerV2>]
         def list_allowed_callers(call_route_id, request_options: {})
+          deprecated!("client.v2.call_routes.list_allowed_callers", "client.call_routes.list_allowed_callers")
           request(
             :get,
             path("/v2/call_routes/%s/allowed_callers", call_route_id),
@@ -140,14 +170,20 @@ module IncidentIo
           )
         end
 
-        # List a call route's phone-tree options, in the order callers hear them
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options</code>…
+        #
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options</code> instead.
+        #
+        # List a call route's phone-tree options, in the order callers hear them.
         #
         # Endpoint: `GET /v2/call_routes/{call_route_id}/options`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.list_options` instead.
         # @param call_route_id [String] The call route's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Array<Models::CallRouteOptionV2>]
         def list_options(call_route_id, request_options: {})
+          deprecated!("client.v2.call_routes.list_options", "client.call_routes.list_options")
           request(
             :get,
             path("/v2/call_routes/%s/options", call_route_id),
@@ -157,14 +193,20 @@ module IncidentIo
           )
         end
 
-        # Show a single call route
+        # Deprecated: use <code>GET /v3/call_routes/{id}</code> instead
+        #
+        # Deprecated: use <code>GET /v3/call_routes/{id}</code> instead.
+        #
+        # Show a single call route.
         #
         # Endpoint: `GET /v2/call_routes/{id}`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.show` instead.
         # @param id [String] The call route's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteV2]
         def show(id, request_options: {})
+          deprecated!("client.v2.call_routes.show", "client.call_routes.show")
           request(
             :get,
             path("/v2/call_routes/%s", id),
@@ -174,15 +216,21 @@ module IncidentIo
           )
         end
 
-        # Show a single allowed caller
+        # Deprecated: use <code>GET…
+        #
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.
+        #
+        # Show a single allowed caller.
         #
         # Endpoint: `GET /v2/call_routes/{call_route_id}/allowed_callers/{id}`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.show_allowed_caller` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The allowed caller's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteAllowedCallerV2]
         def show_allowed_caller(call_route_id, id, request_options: {})
+          deprecated!("client.v2.call_routes.show_allowed_caller", "client.call_routes.show_allowed_caller")
           request(
             :get,
             path("/v2/call_routes/%s/allowed_callers/%s", call_route_id, id),
@@ -192,15 +240,21 @@ module IncidentIo
           )
         end
 
-        # Show a single phone-tree option
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options/{id}</code>…
+        #
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options/{id}</code> instead.
+        #
+        # Show a single phone-tree option.
         #
         # Endpoint: `GET /v2/call_routes/{call_route_id}/options/{id}`. Scopes: call_routes.view.
         #
+        # @deprecated Use `client.call_routes.show_option` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The option's ID.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteOptionV2]
         def show_option(call_route_id, id, request_options: {})
+          deprecated!("client.v2.call_routes.show_option", "client.call_routes.show_option")
           request(
             :get,
             path("/v2/call_routes/%s/options/%s", call_route_id, id),
@@ -210,7 +264,9 @@ module IncidentIo
           )
         end
 
-        # Replace a call route's configuration
+        # Deprecated: use <code>PUT /v3/call_routes/{id}</code> instead
+        #
+        # Deprecated: use <code>PUT /v3/call_routes/{id}</code> instead.
         #
         # Replace a call route's configuration.
         #
@@ -219,6 +275,7 @@ module IncidentIo
         #
         # Endpoint: `PUT /v2/call_routes/{id}`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.update` instead.
         # @param id [String] The call route's ID.
         # @param custom_language [String] The language we speak voice prompts in, via text-to-speech One of: en-US, en-GB, fr-FR, es-ES, pt-PT, pt-BR, de-DE, nl-NL.
         # @param name [String] Name for this call route.
@@ -236,6 +293,7 @@ module IncidentIo
           use_caller_allowlist:,
           request_options: {}
         )
+          deprecated!("client.v2.call_routes.update", "client.call_routes.update")
           request(
             :put,
             path("/v2/call_routes/%s", id),
@@ -246,10 +304,15 @@ module IncidentIo
           )
         end
 
-        # Replace an allowed caller's number and label
+        # Deprecated: use <code>PUT…
+        #
+        # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/allowed_callers/{id}</code> instead.
+        #
+        # Replace an allowed caller's number and label.
         #
         # Endpoint: `PUT /v2/call_routes/{call_route_id}/allowed_callers/{id}`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.update_allowed_caller` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The allowed caller's ID.
         # @param phone_number [String] The number to allow, in international format.
@@ -257,6 +320,7 @@ module IncidentIo
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteAllowedCallerV2]
         def update_allowed_caller(call_route_id, id, phone_number:, name: NOT_GIVEN, request_options: {})
+          deprecated!("client.v2.call_routes.update_allowed_caller", "client.call_routes.update_allowed_caller")
           request(
             :put,
             path("/v2/call_routes/%s/allowed_callers/%s", call_route_id, id),
@@ -267,7 +331,9 @@ module IncidentIo
           )
         end
 
-        # Replace a phone-tree option
+        # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/options/{id}</code>…
+        #
+        # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/options/{id}</code> instead.
         #
         # Replace a phone-tree option.
         #
@@ -276,6 +342,7 @@ module IncidentIo
         #
         # Endpoint: `PUT /v2/call_routes/{call_route_id}/options/{id}`. Scopes: call_routes.update.
         #
+        # @deprecated Use `client.call_routes.update_option` instead.
         # @param call_route_id [String] The call route's ID.
         # @param id [String] The option's ID.
         # @param digit [String] The keypad digit a caller presses to choose this option One of: 1, 2, 3, 4, 5, 6, 7, 8, 9.
@@ -284,6 +351,7 @@ module IncidentIo
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::CallRouteOptionV2]
         def update_option(call_route_id, id, digit:, path:, prompt:, request_options: {})
+          deprecated!("client.v2.call_routes.update_option", "client.call_routes.update_option")
           request(
             :put,
             path("/v2/call_routes/%s/options/%s", call_route_id, id),

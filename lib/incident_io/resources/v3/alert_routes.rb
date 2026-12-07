@@ -12,7 +12,7 @@ module IncidentIo
       class AlertRoutes < Resource
         # Create a new alert route in your account
         #
-        # Endpoint: `POST /v3/alert_routes`. Scopes: alert_route.create.
+        # Endpoint: `POST /v3/alert_routes`. Scopes: alert_routes.create.
         #
         # @param alert_sources [Array<Models::AlertRouteAlertSourcePayloadV3, Hash>] Which alert sources this route matches.
         # @param condition_groups [Array<Models::ConditionGroupPayloadV3, Hash>] Filter: the condition groups that must be true for this route to fire.
@@ -65,7 +65,7 @@ module IncidentIo
 
         # Delete an existing alert route in your account
         #
-        # Endpoint: `DELETE /v3/alert_routes/{id}`. Scopes: alert_route.destroy.
+        # Endpoint: `DELETE /v3/alert_routes/{id}`. Scopes: alert_routes.destroy.
         #
         # @param id [String] Unique identifier of the alert route.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -115,7 +115,7 @@ module IncidentIo
 
         # Update an existing alert route in your account
         #
-        # Endpoint: `PUT /v3/alert_routes/{id}`. Scopes: alert_route.update.
+        # Endpoint: `PUT /v3/alert_routes/{id}`. Scopes: alert_routes.update.
         #
         # @param id [String] Unique identifier of the alert route.
         # @param alert_sources [Array<Models::AlertRouteAlertSourcePayloadV3, Hash>] Which alert sources this route matches.

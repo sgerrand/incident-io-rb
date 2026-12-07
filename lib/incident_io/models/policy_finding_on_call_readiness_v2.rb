@@ -6,18 +6,26 @@
 module IncidentIo
   module Models
     PolicyFindingOnCallReadinessV2 = Model.define(
+      high_interruption_level: [-> { PolicyFindingReadinessRuleV2 }],
       high_urgency: [-> { PolicyFindingReadinessRuleV2 }],
+      low_interruption_level: [-> { PolicyFindingReadinessRuleV2 }],
       low_urgency: [-> { PolicyFindingReadinessRuleV2 }],
       user_id: :string
     )
 
     # Set when policy_type is on_call_readiness. The user is always the one the finding is about.
     class PolicyFindingOnCallReadinessV2
+      # @!attribute [r] high_interruption_level
+      #   The high interruption level rules the policy requires, and whether each was met
+      #   @return [Array<PolicyFindingReadinessRuleV2>, nil]
       # @!attribute [r] high_urgency
-      #   The high urgency rules the policy requires, and whether each was met
+      #   Deprecated: use high_interruption_level, which always has the same value
+      #   @return [Array<PolicyFindingReadinessRuleV2>, nil]
+      # @!attribute [r] low_interruption_level
+      #   The low interruption level rules the policy requires, and whether each was met
       #   @return [Array<PolicyFindingReadinessRuleV2>, nil]
       # @!attribute [r] low_urgency
-      #   The low urgency rules the policy requires, and whether each was met
+      #   Deprecated: use low_interruption_level, which always has the same value
       #   @return [Array<PolicyFindingReadinessRuleV2>, nil]
       # @!attribute [r] user_id
       #   The user whose notification rules fell short

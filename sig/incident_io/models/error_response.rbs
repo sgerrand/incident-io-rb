@@ -15,7 +15,7 @@ module IncidentIo
       attr_reader request_id: String?
       # HTTP status of the response
       attr_reader status: Integer?
-      # Machine-readable identifier for the general category of error One of: invalid_request_error, authentication_error, resource_forbidden, not_found, not_acceptable, method_not_allowed, request_timeout, conflict, precondition_failed, payload_too_large, validation_error, too_many_requests, api_error, rate_limit_reached, client_timeout.
+      # Machine-readable identifier for the general category of error One of: invalid_request_error, authentication_error, resource_forbidden, payment_required, not_found, not_acceptable, method_not_allowed, request_timeout, conflict, precondition_failed, payload_too_large, validation_error, too_many_requests, api_error, rate_limit_reached, client_timeout.
       attr_reader type: String?
 
       def self.new: (

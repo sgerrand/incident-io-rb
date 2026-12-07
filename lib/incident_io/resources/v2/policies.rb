@@ -28,7 +28,7 @@ module IncidentIo
         # @param debrief [Models::PolicyDebriefPayloadV2, Hash]
         # @param expressions [Array<Models::ExpressionPayloadV2, Hash>] The expressions to use in this policy.
         # @param follow_up [Models::PolicyFollowUpPayloadV2, Hash]
-        # @param on_call_readiness [Models::PolicyOnCallReadinessV2, Hash]
+        # @param on_call_readiness [Models::PolicyOnCallReadinessPayloadV2, Hash]
         # @param post_mortem [Models::PolicyPostMortemPayloadV2, Hash]
         # @param schedule [Models::PolicyScheduleV2, Hash]
         # @param status [String] Defaults to enabled on create. Settable on update — there is no separate disable endpoint. One of: enabled, disabled.
@@ -132,7 +132,7 @@ module IncidentIo
         # The <code>policy_type</code> of an existing policy cannot be changed: sending a
         # different type is rejected. Create a new policy instead.
         #
-        # Endpoint: `PUT /v2/policies/{id}`. Scopes: policies.create.
+        # Endpoint: `PUT /v2/policies/{id}`. Scopes: policies.update.
         #
         # @param id [String] Unique identifier for the policy.
         # @param conditions [Array<Models::ConditionGroupPayloadV2, Hash>] Conditions which determine which resources are in scope for this policy.
@@ -143,7 +143,7 @@ module IncidentIo
         # @param debrief [Models::PolicyDebriefPayloadV2, Hash]
         # @param expressions [Array<Models::ExpressionPayloadV2, Hash>] The expressions to use in this policy.
         # @param follow_up [Models::PolicyFollowUpPayloadV2, Hash]
-        # @param on_call_readiness [Models::PolicyOnCallReadinessV2, Hash]
+        # @param on_call_readiness [Models::PolicyOnCallReadinessPayloadV2, Hash]
         # @param post_mortem [Models::PolicyPostMortemPayloadV2, Hash]
         # @param schedule [Models::PolicyScheduleV2, Hash]
         # @param status [String] Defaults to enabled on create. Settable on update — there is no separate disable endpoint. One of: enabled, disabled.

@@ -12,7 +12,7 @@ module IncidentIo
       class MaintenanceWindows < Resource
         # Create a new maintenance window
         #
-        # Endpoint: `POST /v1/maintenance_windows`. Scopes: maintenance_window.create.
+        # Endpoint: `POST /v1/maintenance_windows`. Scopes: maintenance_windows.create.
         #
         # @param alert_condition_groups [Array<Models::ConditionGroupPayloadV2, Hash>] Condition groups that determine which alerts this maintenance window applies to.
         # @param end_at [Time] When the maintenance window should end.
@@ -79,7 +79,7 @@ module IncidentIo
         #
         # Archives a maintenance window. Set force to archive an active window.
         #
-        # Endpoint: `DELETE /v1/maintenance_windows/{id}`. Scopes: maintenance_window.destroy.
+        # Endpoint: `DELETE /v1/maintenance_windows/{id}`. Scopes: maintenance_windows.destroy.
         #
         # @param id [String] Unique identifier of the maintenance window.
         # @param force [Boolean] Archives the window even if it is active. This ends the window immediately. Its resolve_on_end and reroute_on_end actions do not run, so the alerts it is holding stay as they are. To run those actions, use Update to set end_at, then delete the window once it has ended.
@@ -132,7 +132,7 @@ module IncidentIo
 
         # Update an existing maintenance window
         #
-        # Endpoint: `PUT /v1/maintenance_windows/{id}`. Scopes: maintenance_window.update.
+        # Endpoint: `PUT /v1/maintenance_windows/{id}`. Scopes: maintenance_windows.update.
         #
         # @param id [String] Unique identifier of the maintenance window.
         # @param alert_condition_groups [Array<Models::ConditionGroupPayloadV2, Hash>] Condition groups that determine which alerts this maintenance window applies to.

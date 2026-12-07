@@ -17,7 +17,7 @@ module IncidentIo
       class Severities < Resource
         # Create a new severity
         #
-        # Endpoint: `POST /v1/severities`. Scopes: organisation_settings.update.
+        # Endpoint: `POST /v1/severities`. Scopes: severities.create.
         #
         # @param description [String] Description of the severity.
         # @param name [String] Human readable name of the severity.
@@ -37,7 +37,7 @@ module IncidentIo
 
         # Delete a severity
         #
-        # Endpoint: `DELETE /v1/severities/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `DELETE /v1/severities/{id}`. Scopes: severities.destroy.
         #
         # @param id [String] Unique identifier of the severity.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -85,7 +85,7 @@ module IncidentIo
 
         # Update an existing severity
         #
-        # Endpoint: `PUT /v1/severities/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `PUT /v1/severities/{id}`. Scopes: severities.update.
         #
         # @param id [String] Unique identifier of the severity.
         # @param description [String] Description of the severity.

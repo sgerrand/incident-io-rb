@@ -12,11 +12,12 @@ module IncidentIo
       class AlertSources < Resource
         # Create a new alert source in your account
         #
-        # Endpoint: `POST /v2/alert_sources`. Scopes: alert_source.create.
+        # Endpoint: `POST /v2/alert_sources`. Scopes: alert_sources.create.
         #
         # @param name [String] Unique name of the alert source.
-        # @param source_type [String] Type of alert source One of: alertmanager, app_optics, azure_monitor, azure_devops, big_panda, bugsnag, checkly, chronosphere, cloudwatch, cloudflare, coralogix, cronitor, crowdstrike_falcon, dash0, datadog, dynatrace, elasticsearch, email, expel, github_issue, google_cloud, google_secops, grafana, heartbeat, http, http_custom, honeycomb, icinga2, incoming_calls, jira, jsm, logzio, monte_carlo, nagios, new_relic, opsgenie, prtg, pager_duty, panther, pingdom, posthog, runscope, sns, salesforce_case, sentry, sentry_metric, service_now, splunk, status_cake, status_page_views, sumo_logic, uptime, vercel, wiz, zendesk.
+        # @param source_type [String] Type of alert source One of: alertmanager, app_optics, azure_monitor, azure_devops, big_panda, bugsnag, checkly, chronosphere, cloudwatch, cloudflare, coralogix, cronitor, crowdstrike_falcon, dash0, datadog, dynatrace, elasticsearch, email, expel, git_guardian, github_issue, google_cloud, google_secops, grafana, heartbeat, http, http_custom, honeycomb, icinga2, incoming_calls, jira, jsm, logzio, monte_carlo, nagios, new_relic, opsgenie, prtg, pager_duty, panther, pingdom, posthog, runscope, sns, salesforce_case, sentry, sentry_metric, service_now, splunk, status_cake, status_page_views, sumo_logic, uptime, upwind, vercel, wiz, zendesk.
         # @param template [Models::AlertTemplatePayloadV2, Hash]
+        # @param alertmanager_options [Models::AlertSourceAlertmanagerOptionsV2, Hash]
         # @param auto_resolve_incident_alerts [Boolean] Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
         # @param auto_resolve_timeout_minutes [Integer] When set, alerts from this source will automatically resolve after this many minutes.
         # @param azure_devops_options [Models::AlertSourceAzureDevopsOptionsV2, Hash]
@@ -34,6 +35,7 @@ module IncidentIo
           name:,
           source_type:,
           template:,
+          alertmanager_options: NOT_GIVEN,
           auto_resolve_incident_alerts: NOT_GIVEN,
           auto_resolve_timeout_minutes: NOT_GIVEN,
           azure_devops_options: NOT_GIVEN,
@@ -51,6 +53,7 @@ module IncidentIo
             :post,
             "/v2/alert_sources",
             body: given({
+              alertmanager_options:,
               auto_resolve_incident_alerts:,
               auto_resolve_timeout_minutes:,
               azure_devops_options:,
@@ -74,7 +77,7 @@ module IncidentIo
 
         # Delete an existing alert source in your account
         #
-        # Endpoint: `DELETE /v2/alert_sources/{id}`. Scopes: alert_source.destroy.
+        # Endpoint: `DELETE /v2/alert_sources/{id}`. Scopes: alert_sources.destroy.
         #
         # @param id [String] The ID of this alert source.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
@@ -122,11 +125,12 @@ module IncidentIo
 
         # Update an existing alert source in your account
         #
-        # Endpoint: `PUT /v2/alert_sources/{id}`. Scopes: alert_source.update.
+        # Endpoint: `PUT /v2/alert_sources/{id}`. Scopes: alert_sources.update.
         #
         # @param id [String] The ID of this alert source.
         # @param name [String] Unique name of the alert source.
         # @param template [Models::AlertTemplatePayloadV2, Hash]
+        # @param alertmanager_options [Models::AlertSourceAlertmanagerOptionsV2, Hash]
         # @param auto_resolve_incident_alerts [Boolean] Whether alerts from this source keep counting down to auto-resolve while attached to an incident. Defaults to true. Has no effect without auto_resolve_timeout_minutes.
         # @param auto_resolve_timeout_minutes [Integer] When set, alerts from this source will automatically resolve after this many minutes.
         # @param azure_devops_options [Models::AlertSourceAzureDevopsOptionsV2, Hash]
@@ -145,6 +149,7 @@ module IncidentIo
           id,
           name:,
           template:,
+          alertmanager_options: NOT_GIVEN,
           auto_resolve_incident_alerts: NOT_GIVEN,
           auto_resolve_timeout_minutes: NOT_GIVEN,
           azure_devops_options: NOT_GIVEN,
@@ -163,6 +168,7 @@ module IncidentIo
             :put,
             path("/v2/alert_sources/%s", id),
             body: given({
+              alertmanager_options:,
               auto_resolve_incident_alerts:,
               auto_resolve_timeout_minutes:,
               azure_devops_options:,
@@ -195,7 +201,7 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/alert_sources/actions/validate`. Scopes: alert_sources.view.
         #
-        # @param source_type [String] Type of alert source One of: alertmanager, app_optics, azure_monitor, azure_devops, big_panda, bugsnag, checkly, chronosphere, cloudwatch, cloudflare, coralogix, cronitor, crowdstrike_falcon, dash0, datadog, dynatrace, elasticsearch, email, expel, github_issue, google_cloud, google_secops, grafana, heartbeat, http, http_custom, honeycomb, icinga2, incoming_calls, jira, jsm, logzio, monte_carlo, nagios, new_relic, opsgenie, prtg, pager_duty, panther, pingdom, posthog, runscope, sns, salesforce_case, sentry, sentry_metric, service_now, splunk, status_cake, status_page_views, sumo_logic, uptime, vercel, wiz, zendesk.
+        # @param source_type [String] Type of alert source One of: alertmanager, app_optics, azure_monitor, azure_devops, big_panda, bugsnag, checkly, chronosphere, cloudwatch, cloudflare, coralogix, cronitor, crowdstrike_falcon, dash0, datadog, dynatrace, elasticsearch, email, expel, git_guardian, github_issue, google_cloud, google_secops, grafana, heartbeat, http, http_custom, honeycomb, icinga2, incoming_calls, jira, jsm, logzio, monte_carlo, nagios, new_relic, opsgenie, prtg, pager_duty, panther, pingdom, posthog, runscope, sns, salesforce_case, sentry, sentry_metric, service_now, splunk, status_cake, status_page_views, sumo_logic, uptime, upwind, vercel, wiz, zendesk.
         # @param template [Models::AlertTemplatePayloadV2, Hash]
         # @param owning_team_ids [Array<String>] IDs of teams that own this alert source.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.

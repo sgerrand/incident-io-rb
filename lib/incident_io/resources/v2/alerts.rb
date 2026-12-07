@@ -23,7 +23,7 @@ module IncidentIo
         # where only names already in the organisation's tag vocabulary can be used. Tags that are
         # already present are ignored.
         #
-        # Endpoint: `POST /v2/alerts/{id}/actions/add_tags`. Scopes: alerts.edit.
+        # Endpoint: `POST /v2/alerts/{id}/actions/add_tags`. Scopes: alerts.update_tags.
         #
         # @param id [String] Unique identifier for the alert.
         # @param tags [Array<String>] Tag names to add to this alert.
@@ -60,7 +60,7 @@ module IncidentIo
         # Note that this endpoint returns 201 even when it re-relates or returns an existing
         # connection rather than creating a new one.
         #
-        # Endpoint: `POST /v2/incident_alerts`. Scopes: alerts.attach_to_incident.
+        # Endpoint: `POST /v2/incident_alerts`. Scopes: incident_alerts.create.
         #
         # @param alert_id [String] Alert to attach to the incident.
         # @param incident_id [String] Incident to attach the alert to.
@@ -313,7 +313,7 @@ module IncidentIo
         #
         # Each tag is a name. Tags that are not present on the alert are ignored.
         #
-        # Endpoint: `POST /v2/alerts/{id}/actions/remove_tags`. Scopes: alerts.edit.
+        # Endpoint: `POST /v2/alerts/{id}/actions/remove_tags`. Scopes: alerts.update_tags.
         #
         # @param id [String] Unique identifier for the alert.
         # @param tags [Array<String>] Tag names to remove from this alert.
@@ -363,7 +363,7 @@ module IncidentIo
         # where only names already in the organisation's tag vocabulary can be used. Passing an
         # empty list removes every tag.
         #
-        # Endpoint: `POST /v2/alerts/{id}/actions/set_tags`. Scopes: alerts.edit.
+        # Endpoint: `POST /v2/alerts/{id}/actions/set_tags`. Scopes: alerts.update_tags.
         #
         # @param id [String] Unique identifier for the alert.
         # @param tags [Array<String>] The complete set of tag names for this alert.

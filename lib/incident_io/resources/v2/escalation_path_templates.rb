@@ -11,10 +11,15 @@ module IncidentIo
       # An escalation path template declares parameters and a binding-aware path. Escalation
       # paths built from a template bind those parameters to concrete values.
       class EscalationPathTemplates < Resource
-        # Create a new escalation path template
+        # Deprecated: use <code>POST /v3/escalation_path_templates</code> instead
+        #
+        # Deprecated: use <code>POST /v3/escalation_path_templates</code> instead.
+        #
+        # Create a new escalation path template.
         #
         # Endpoint: `POST /v2/escalation_path_templates`. Scopes: escalation_path_templates.create.
         #
+        # @deprecated Use `client.escalation_path_templates.create` instead.
         # @param name [String] The name of this template, for the user's reference.
         # @param path [Array<Models::EscalationPathTemplateNodePayloadV2, Hash>] The nodes that form the levels and branches of this template.
         # @param description [String] A description of what this template is for.
@@ -34,6 +39,7 @@ module IncidentIo
           working_hours: NOT_GIVEN,
           request_options: {}
         )
+          deprecated!("client.v2.escalation_path_templates.create", "client.escalation_path_templates.create")
           request(
             :post,
             "/v2/escalation_path_templates",
@@ -44,14 +50,20 @@ module IncidentIo
           )
         end
 
-        # Archives a particular escalation path template
+        # Deprecated: use <code>DELETE /v3/escalation_path_templates/{id}</code> instead
+        #
+        # Deprecated: use <code>DELETE /v3/escalation_path_templates/{id}</code> instead.
+        #
+        # Archives a particular escalation path template.
         #
         # Endpoint: `DELETE /v2/escalation_path_templates/{id}`. Scopes: escalation_path_templates.destroy.
         #
+        # @deprecated Use `client.escalation_path_templates.destroy` instead.
         # @param id [String] Unique identifier for this template.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [nil]
         def destroy(id, request_options: {})
+          deprecated!("client.v2.escalation_path_templates.destroy", "client.escalation_path_templates.destroy")
           request(
             :delete,
             path("/v2/escalation_path_templates/%s", id),
@@ -59,16 +71,22 @@ module IncidentIo
           )
         end
 
-        # List active escalation path templates
+        # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead
+        #
+        # Deprecated: use <code>GET /v3/escalation_path_templates</code> instead. Returns a 409 if any template branches on escalation urgency.
+        #
+        # List active escalation path templates.
         #
         # Endpoint: `GET /v2/escalation_path_templates`. Scopes: escalation_path_templates.view.
         #
+        # @deprecated Use `client.escalation_path_templates.list` instead.
         # @param page_size [Integer] Integer number of records to return.
         # @param after [String] An record's ID. This endpoint will return a list of records after this ID in relation to the API response order.
         # @param search [String] Search query to filter results by name.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [IncidentIo::Pager<Models::EscalationPathTemplateV2>]
         def list(page_size: nil, after: nil, search: nil, request_options: {})
+          deprecated!("client.v2.escalation_path_templates.list", "client.escalation_path_templates.list")
           paginate(
             "/v2/escalation_path_templates",
             items_key: "escalation_path_templates",
@@ -78,14 +96,20 @@ module IncidentIo
           )
         end
 
-        # Show a particular escalation path template
+        # Deprecated: use <code>GET /v3/escalation_path_templates/{id}</code> instead
+        #
+        # Deprecated: use <code>GET /v3/escalation_path_templates/{id}</code> instead. Returns a 409 for a template that branches on escalation urgency.
+        #
+        # Show a particular escalation path template.
         #
         # Endpoint: `GET /v2/escalation_path_templates/{id}`. Scopes: escalation_path_templates.view.
         #
+        # @deprecated Use `client.escalation_path_templates.show` instead.
         # @param id [String] Unique identifier for this template.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::EscalationPathTemplateV2]
         def show(id, request_options: {})
+          deprecated!("client.v2.escalation_path_templates.show", "client.escalation_path_templates.show")
           request(
             :get,
             path("/v2/escalation_path_templates/%s", id),
@@ -95,10 +119,15 @@ module IncidentIo
           )
         end
 
-        # Update a particular escalation path template
+        # Deprecated: use <code>PUT /v3/escalation_path_templates/{id}</code> instead
+        #
+        # Deprecated: use <code>PUT /v3/escalation_path_templates/{id}</code> instead.
+        #
+        # Update a particular escalation path template.
         #
         # Endpoint: `PUT /v2/escalation_path_templates/{id}`. Scopes: escalation_path_templates.update.
         #
+        # @deprecated Use `client.escalation_path_templates.update` instead.
         # @param id [String] Unique identifier for this template.
         # @param name [String] The name of this template, for the user's reference.
         # @param path [Array<Models::EscalationPathTemplateNodePayloadV2, Hash>] The nodes that form the levels and branches of this template.
@@ -120,6 +149,7 @@ module IncidentIo
           working_hours: NOT_GIVEN,
           request_options: {}
         )
+          deprecated!("client.v2.escalation_path_templates.update", "client.escalation_path_templates.update")
           request(
             :put,
             path("/v2/escalation_path_templates/%s", id),

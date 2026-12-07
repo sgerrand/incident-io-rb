@@ -3,12 +3,12 @@
 
 module IncidentIo
   module Models
-    # The priority associated with this escalation.
+    # Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
     class EscalationPriorityV2 < ::Data
       extend Model::ClassMethods
       include Model::InstanceMethods
 
-      # The human readable label for this priority
+      # The name of the escalation urgency this escalation pages with
       attr_reader name: String?
 
       def self.new: (?name: String?, ?raw: Hash[String, untyped]?) -> instance

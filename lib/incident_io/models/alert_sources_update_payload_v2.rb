@@ -6,6 +6,7 @@
 module IncidentIo
   module Models
     AlertSourcesUpdatePayloadV2 = Model.define(
+      alertmanager_options: -> { AlertSourceAlertmanagerOptionsV2 },
       auto_resolve_incident_alerts: :boolean,
       auto_resolve_timeout_minutes: :integer,
       azure_devops_options: -> { AlertSourceAzureDevopsOptionsV2 },
@@ -23,6 +24,9 @@ module IncidentIo
     )
 
     class AlertSourcesUpdatePayloadV2
+      # @!attribute [r] alertmanager_options
+      #   The alertmanager_options field
+      #   @return [AlertSourceAlertmanagerOptionsV2, nil]
       # @!attribute [r] auto_resolve_incident_alerts
       #   Whether alerts from this source keep counting down to auto-resolve while…
       #   @return [Boolean, nil]

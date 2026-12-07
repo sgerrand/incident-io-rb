@@ -9,10 +9,10 @@ module IncidentIo
       name: :string
     )
 
-    # The priority associated with this escalation.
+    # Deprecated: use urgency in Escalations V3 or the _v2 escalation webhooks. The escalation urgency this escalation pages with. This used to be the alert priority.
     class EscalationPriorityV2
       # @!attribute [r] name
-      #   The human readable label for this priority
+      #   The name of the escalation urgency this escalation pages with
       #   @return [String, nil]
     end
   end

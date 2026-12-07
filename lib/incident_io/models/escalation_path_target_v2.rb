@@ -27,7 +27,7 @@ module IncidentIo
       #   Controls what type of entity this target identifies, such as EscalationPolicy…
       #   @return [String, nil]
       # @!attribute [r] urgency
-      #   The urgency of this escalation path target One of: high, low
+      #   The interruption level we notify this target at: high or low One of: high, low
       #   @return [String, nil]
     end
   end

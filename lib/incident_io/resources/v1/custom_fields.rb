@@ -24,7 +24,7 @@ module IncidentIo
       class CustomFields < Resource
         # Create a new custom field
         #
-        # Endpoint: `POST /v1/custom_fields`. Scopes: organisation_settings.update.
+        # Endpoint: `POST /v1/custom_fields`. Scopes: custom_fields.create.
         #
         # @deprecated Use `client.custom_fields.create` instead.
         # @param description [String] Description of the custom field.
@@ -73,7 +73,7 @@ module IncidentIo
 
         # Delete a custom field
         #
-        # Endpoint: `DELETE /v1/custom_fields/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `DELETE /v1/custom_fields/{id}`. Scopes: custom_fields.destroy.
         #
         # @deprecated Use `client.custom_fields.delete` instead.
         # @param id [String] Unique identifier for the custom field.
@@ -127,7 +127,7 @@ module IncidentIo
 
         # Update the details of a custom field
         #
-        # Endpoint: `PUT /v1/custom_fields/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `PUT /v1/custom_fields/{id}`. Scopes: custom_fields.update.
         #
         # @deprecated Use `client.custom_fields.update` instead.
         # @param id [String] Unique identifier for the custom field.

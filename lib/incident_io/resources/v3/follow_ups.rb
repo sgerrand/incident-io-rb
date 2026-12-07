@@ -21,7 +21,7 @@ module IncidentIo
         #
         # This will not work if the follow-up is already connected to an external issue.
         #
-        # Endpoint: `POST /v3/follow_ups/{id}/actions/connect_external_issue`. Scopes: follow_ups.connect_external_issue.
+        # Endpoint: `POST /v3/follow_ups/{id}/actions/connect_external_issue`. Scopes: follow_up_external_issues.create.
         #
         # @param id [String] Unique identifier for the follow-up.
         # @param provider [String] The issue tracker provider the issue belongs to One of: asana, azure_devops, click_up, freshservice, linear, jira, salesforce, jira_server, github, gitlab, service_now, shortcut, notion.
@@ -107,7 +107,7 @@ module IncidentIo
         # lead is used instead. Where there is no incident lead either, this returns a validation
         # error rather than creating an unowned follow-up.
         #
-        # Endpoint: `POST /v3/follow_ups/actions/create_from_link`. Scopes: follow_ups.create_from_link.
+        # Endpoint: `POST /v3/follow_ups/actions/create_from_link`. Scopes: follow_ups.import.
         #
         # @param incident_id [String] Unique identifier of the incident the follow-up belongs to.
         # @param url [String] URL of the issue in the external provider.

@@ -5,7 +5,8 @@ module IncidentIo
   module Resources
     module V2
       class CallRoutes < Resource
-        # Allow a number to call this route
+        # Deprecated: use <code>POST…
+        # @deprecated Use `client.call_routes.create_allowed_caller` instead.
         def create_allowed_caller: (
           String call_route_id,
           phone_number: String,
@@ -13,7 +14,8 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::CallRouteAllowedCallerV2
 
-        # Add an option to a call route's phone-tree menu
+        # Deprecated: use <code>POST /v3/call_routes/{call_route_id}/options</code>…
+        # @deprecated Use `client.call_routes.create_option` instead.
         def create_option: (
           String call_route_id,
           digit: String,
@@ -22,53 +24,62 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::CallRouteOptionV2
 
-        # Stop allowing a number to call this route
+        # Deprecated: use <code>DELETE…
+        # @deprecated Use `client.call_routes.destroy_allowed_caller` instead.
         def destroy_allowed_caller: (
           String call_route_id,
           String id,
           ?request_options: request_options
         ) -> nil
 
-        # Remove an option from a call route's phone-tree menu
+        # Deprecated: use <code>DELETE…
+        # @deprecated Use `client.call_routes.destroy_option` instead.
         def destroy_option: (String call_route_id, String id, ?request_options: request_options) -> nil
 
-        # List all call routes for this organisation
+        # Deprecated: use <code>GET /v3/call_routes</code> instead
+        # @deprecated Use `client.call_routes.list` instead.
         def list: (
           ?page_size: Integer?,
           ?after: String?,
           ?request_options: request_options
         ) -> Pager[Models::CallRouteV2]
 
-        # List the numbers allowed to call a route
+        # Deprecated: use <code>GET…
+        # @deprecated Use `client.call_routes.list_allowed_callers` instead.
         def list_allowed_callers: (
           String call_route_id,
           ?request_options: request_options
         ) -> Array[Models::CallRouteAllowedCallerV2]
 
-        # List a call route's phone-tree options, in the order callers hear them
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options</code>…
+        # @deprecated Use `client.call_routes.list_options` instead.
         def list_options: (
           String call_route_id,
           ?request_options: request_options
         ) -> Array[Models::CallRouteOptionV2]
 
-        # Show a single call route
+        # Deprecated: use <code>GET /v3/call_routes/{id}</code> instead
+        # @deprecated Use `client.call_routes.show` instead.
         def show: (String id, ?request_options: request_options) -> Models::CallRouteV2
 
-        # Show a single allowed caller
+        # Deprecated: use <code>GET…
+        # @deprecated Use `client.call_routes.show_allowed_caller` instead.
         def show_allowed_caller: (
           String call_route_id,
           String id,
           ?request_options: request_options
         ) -> Models::CallRouteAllowedCallerV2
 
-        # Show a single phone-tree option
+        # Deprecated: use <code>GET /v3/call_routes/{call_route_id}/options/{id}</code>…
+        # @deprecated Use `client.call_routes.show_option` instead.
         def show_option: (
           String call_route_id,
           String id,
           ?request_options: request_options
         ) -> Models::CallRouteOptionV2
 
-        # Replace a call route's configuration
+        # Deprecated: use <code>PUT /v3/call_routes/{id}</code> instead
+        # @deprecated Use `client.call_routes.update` instead.
         def update: (
           String id,
           custom_language: String,
@@ -79,7 +90,8 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::CallRouteV2
 
-        # Replace an allowed caller's number and label
+        # Deprecated: use <code>PUT…
+        # @deprecated Use `client.call_routes.update_allowed_caller` instead.
         def update_allowed_caller: (
           String call_route_id,
           String id,
@@ -88,7 +100,8 @@ module IncidentIo
           ?request_options: request_options
         ) -> Models::CallRouteAllowedCallerV2
 
-        # Replace a phone-tree option
+        # Deprecated: use <code>PUT /v3/call_routes/{call_route_id}/options/{id}</code>…
+        # @deprecated Use `client.call_routes.update_option` instead.
         def update_option: (
           String call_route_id,
           String id,

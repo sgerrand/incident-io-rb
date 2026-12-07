@@ -5,6 +5,13 @@ module IncidentIo
   module Resources
     module V3
       class Catalog < Resource
+        # Archive up to 250 entries of one catalog type in a single request
+        def bulk_archive_entries: (
+          catalog_type_id: String,
+          entry_ids: Array[String],
+          ?request_options: request_options
+        ) -> nil
+
         # Update multiple catalog entries in a single operation
         def bulk_update_entries: (
           catalog_type_id: String,
@@ -77,6 +84,7 @@ module IncidentIo
           attribute_values: Hash[untyped, untyped],
           name: String,
           ?aliases: (Array[String] | NotGiven)?,
+          ?custom_aliases: (Array[String] | NotGiven)?,
           ?external_id: (String | NotGiven)?,
           ?rank: (Integer | NotGiven)?,
           ?update_attributes: (Array[String] | NotGiven)?,
