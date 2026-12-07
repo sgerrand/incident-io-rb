@@ -20,7 +20,7 @@ module IncidentIo
       #   Conditions a follow-up must satisfy to be compliant, e.g
       #   @return [Array<ConditionGroupV2>, nil]
       # @!attribute [r] run_on_private_incidents
-      #   Requires the policies.run_on_private scope
+      #   Requires the policies.run.private_incidents scope
       #   @return [Boolean, nil]
     end
   end

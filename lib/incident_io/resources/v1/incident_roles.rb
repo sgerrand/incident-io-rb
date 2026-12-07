@@ -16,7 +16,7 @@ module IncidentIo
       class IncidentRoles < Resource
         # Create a new incident role
         #
-        # Endpoint: `POST /v1/incident_roles`. Scopes: organisation_settings.update.
+        # Endpoint: `POST /v1/incident_roles`. Scopes: incident_roles.create.
         #
         # @deprecated Use `client.incident_roles.create` instead.
         # @param description [String] Describes the purpose of the role.
@@ -40,7 +40,7 @@ module IncidentIo
 
         # Removes an existing role
         #
-        # Endpoint: `DELETE /v1/incident_roles/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `DELETE /v1/incident_roles/{id}`. Scopes: incident_roles.destroy.
         #
         # @deprecated Use `client.incident_roles.delete` instead.
         # @param id [String] Unique identifier for the role.
@@ -94,7 +94,7 @@ module IncidentIo
 
         # Update an existing incident role
         #
-        # Endpoint: `PUT /v1/incident_roles/{id}`. Scopes: organisation_settings.update.
+        # Endpoint: `PUT /v1/incident_roles/{id}`. Scopes: incident_roles.update.
         #
         # @deprecated Use `client.incident_roles.update` instead.
         # @param id [String] Unique identifier for the role.

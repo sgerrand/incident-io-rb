@@ -9,6 +9,8 @@ module IncidentIo
 
       # Freeform notes about the API key
       attr_reader comments: String?
+      # When the API key stops working.
+      attr_reader expires_at: Time?
       # Human-readable name for the new API key
       attr_reader name: String?
       # Account-level roles to assign to the API key.
@@ -20,6 +22,7 @@ module IncidentIo
 
       def self.new: (
         ?comments: String?,
+        ?expires_at: Time?,
         ?name: String?,
         ?role_names: Array[String]?,
         ?team_ids: Array[String]?,
@@ -29,6 +32,7 @@ module IncidentIo
 
       def initialize: (
         ?comments: String?,
+        ?expires_at: Time?,
         ?name: String?,
         ?role_names: Array[String]?,
         ?team_ids: Array[String]?,
@@ -38,6 +42,7 @@ module IncidentIo
 
       def with: (
         ?comments: String?,
+        ?expires_at: Time?,
         ?name: String?,
         ?role_names: Array[String]?,
         ?team_ids: Array[String]?,

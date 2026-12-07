@@ -13,7 +13,7 @@ module IncidentIo
       expressions: [-> { ExpressionPayloadV2 }],
       follow_up: -> { PolicyFollowUpPayloadV2 },
       name: :string,
-      on_call_readiness: -> { PolicyOnCallReadinessV2 },
+      on_call_readiness: -> { PolicyOnCallReadinessPayloadV2 },
       policy_type: :string,
       post_mortem: -> { PolicyPostMortemPayloadV2 },
       schedule: -> { PolicyScheduleV2 },
@@ -44,7 +44,7 @@ module IncidentIo
       #   @return [String, nil]
       # @!attribute [r] on_call_readiness
       #   The on_call_readiness field
-      #   @return [PolicyOnCallReadinessV2, nil]
+      #   @return [PolicyOnCallReadinessPayloadV2, nil]
       # @!attribute [r] policy_type
       #   Type of the policy, specifying what this applies to
       #   @return [String, nil]

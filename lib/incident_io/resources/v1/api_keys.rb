@@ -39,17 +39,26 @@ module IncidentIo
         # Endpoint: `POST /v1/api_keys`. Scopes: api_keys.create.
         #
         # @param name [String] Human-readable name for the new API key.
-        # @param role_names [Array<String>] Account-level roles to assign to the API key. These roles apply across the entire account, not scoped to specific teams. Pass an empty array if no account-level roles are needed. One of: viewer, incident_creator, incident_editor, manage_settings, global_access, catalog_viewer, catalog_editor, incident_memberships_editor, schedules_editor, schedules_reader, schedule_overrides_editor, workflows_editor, workflows_viewer, private_workflows_editor, private_escalation_workflows_editor, on_call_editor, on_call_viewer, escalation_creator, post_incident_flow_opt_out, security_settings_editor, investigation_download, team_memberships_manage, status_page_publisher, status_page_viewer, postmortems_manage, api_keys_manage, notification_methods_manage, notification_methods_unredacted_viewer, incident_workload_viewer, incident_workload_private_viewer, act_on_behalf_of_users, secrets_manage, secrets_use, call_transcripts_viewer, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update, policies_viewer, policy_findings_manage, pay_reports_viewer, pay_reports_editor, pay_configs_viewer, pay_configs_editor, investigations_editor, telemetry_viewer, documents_viewer.
+        # @param role_names [Array<String>] Account-level roles to assign to the API key. These roles apply across the entire account, not scoped to specific teams. Pass an empty array if no account-level roles are needed. One of: viewer, incident_creator, incident_editor, manage_settings, glossary_entries_manage, global_access, catalog_viewer, catalog_editor, incident_memberships_editor, schedules_editor, schedules_reader, schedule_overrides_editor, workflows_editor, workflows_viewer, private_workflows_editor, private_escalation_workflows_editor, on_call_editor, on_call_viewer, escalation_creator, post_incident_flow_opt_out, security_settings_editor, investigation_download, team_memberships_manage, status_page_publisher, status_page_viewer, postmortems_manage, api_keys_manage, notification_methods_manage, notification_methods_unredacted_viewer, incident_workload_viewer, incident_workload_private_viewer, act_on_behalf_of_users, secrets_manage, secrets_use, call_transcripts_viewer, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update, policies_viewer, policy_findings_manage, private_policies_editor, pay_reports_viewer, pay_reports_editor, pay_configs_viewer, pay_configs_editor, investigations_editor, telemetry_viewer, documents_viewer, user_sessions_revoke, users_viewer, access_control_manage, audit_logs_viewer.
         # @param team_ids [Array<String>] IDs of teams to scope the `team_role_names` to. If provided, `team_role_names` must also be a non-empty array, and vice versa. Pass an empty array if the key should not be scoped to any teams.
         # @param team_role_names [Array<String>] Roles to grant for the teams specified in `team_ids`. If provided, `team_ids` must also be a non-empty array, and vice versa. Pass an empty array if no team-level roles are needed. One of: catalog_editor, schedules_editor, schedules_reader, schedule_overrides_editor, on_call_editor, escalation_creator, api_keys_manage, workflows_editor, private_workflows_editor, secrets_manage, secrets_use, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update.
         # @param comments [String] Freeform notes about the API key.
+        # @param expires_at [Time] When the API key stops working. Leave it out for a key that never expires. It must be in the future and within your organization's maximum lifetime for API keys.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::APIKeysCreateResultV1]
-        def create(name:, role_names:, team_ids:, team_role_names:, comments: NOT_GIVEN, request_options: {})
+        def create(
+          name:,
+          role_names:,
+          team_ids:,
+          team_role_names:,
+          comments: NOT_GIVEN,
+          expires_at: NOT_GIVEN,
+          request_options: {}
+        )
           request(
             :post,
             "/v1/api_keys",
-            body: given({comments:, name:, role_names:, team_ids:, team_role_names:}),
+            body: given({comments:, expires_at:, name:, role_names:, team_ids:, team_role_names:}),
             model: Models::APIKeysCreateResultV1,
             request_options:
           )
@@ -106,13 +115,14 @@ module IncidentIo
         #
         # @param id [String] Unique identifier of the API key to rotate.
         # @param grace_period_minutes [Integer] How many minutes to keep the old access token alive.
+        # @param expires_at [Time] A new expiry for the API key. Leave it blank to keep its current expiry. It must be in the future and within your organization's maximum lifetime for API keys.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::APIKeysRotateResultV1]
-        def rotate(id, grace_period_minutes:, request_options: {})
+        def rotate(id, grace_period_minutes:, expires_at: NOT_GIVEN, request_options: {})
           request(
             :post,
             path("/v1/api_keys/%s/actions/rotate", id),
-            body: given({grace_period_minutes:}),
+            body: given({expires_at:, grace_period_minutes:}),
             model: Models::APIKeysRotateResultV1,
             request_options:
           )
@@ -149,7 +159,7 @@ module IncidentIo
         #
         # @param id [String] Unique identifier of the API key to update.
         # @param name [String] Human-readable name for the API key.
-        # @param role_names [Array<String>] Account-level roles for the API key. These roles apply across the entire account, not scoped to specific teams. Pass an empty array if no account-level roles are needed. One of: viewer, incident_creator, incident_editor, manage_settings, global_access, catalog_viewer, catalog_editor, incident_memberships_editor, schedules_editor, schedules_reader, schedule_overrides_editor, workflows_editor, workflows_viewer, private_workflows_editor, private_escalation_workflows_editor, on_call_editor, on_call_viewer, escalation_creator, post_incident_flow_opt_out, security_settings_editor, investigation_download, team_memberships_manage, status_page_publisher, status_page_viewer, postmortems_manage, api_keys_manage, notification_methods_manage, notification_methods_unredacted_viewer, incident_workload_viewer, incident_workload_private_viewer, act_on_behalf_of_users, secrets_manage, secrets_use, call_transcripts_viewer, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update, policies_viewer, policy_findings_manage, pay_reports_viewer, pay_reports_editor, pay_configs_viewer, pay_configs_editor, investigations_editor, telemetry_viewer, documents_viewer.
+        # @param role_names [Array<String>] Account-level roles for the API key. These roles apply across the entire account, not scoped to specific teams. Pass an empty array if no account-level roles are needed. One of: viewer, incident_creator, incident_editor, manage_settings, glossary_entries_manage, global_access, catalog_viewer, catalog_editor, incident_memberships_editor, schedules_editor, schedules_reader, schedule_overrides_editor, workflows_editor, workflows_viewer, private_workflows_editor, private_escalation_workflows_editor, on_call_editor, on_call_viewer, escalation_creator, post_incident_flow_opt_out, security_settings_editor, investigation_download, team_memberships_manage, status_page_publisher, status_page_viewer, postmortems_manage, api_keys_manage, notification_methods_manage, notification_methods_unredacted_viewer, incident_workload_viewer, incident_workload_private_viewer, act_on_behalf_of_users, secrets_manage, secrets_use, call_transcripts_viewer, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update, policies_viewer, policy_findings_manage, private_policies_editor, pay_reports_viewer, pay_reports_editor, pay_configs_viewer, pay_configs_editor, investigations_editor, telemetry_viewer, documents_viewer, user_sessions_revoke, users_viewer, access_control_manage, audit_logs_viewer.
         # @param team_ids [Array<String>] IDs of teams to scope the `team_role_names` to. If provided, `team_role_names` must also be a non-empty array, and vice versa. Pass an empty array if the key should not be scoped to any teams.
         # @param team_role_names [Array<String>] Roles to grant for the teams specified in `team_ids`. If provided, `team_ids` must also be a non-empty array, and vice versa. Pass an empty array if no team-level roles are needed. One of: catalog_editor, schedules_editor, schedules_reader, schedule_overrides_editor, on_call_editor, escalation_creator, api_keys_manage, workflows_editor, private_workflows_editor, secrets_manage, secrets_use, heartbeats_ping, telemetry_query_restricted, telemetry_data_source_update.
         # @param comments [String] Freeform notes about the API key.

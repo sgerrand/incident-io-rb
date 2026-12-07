@@ -19,7 +19,7 @@ module IncidentIo
       #   The name of the target
       #   @return [String, nil]
       # @!attribute [r] type
-      #   The type of target One of: api_key, alert, alert_chat_message_template,…
+      #   The type of target One of: access_grant, access_grant_setting, api_key,…
       #   @return [String, nil]
     end
   end

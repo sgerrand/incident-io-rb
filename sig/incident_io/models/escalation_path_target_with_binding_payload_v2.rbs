@@ -16,7 +16,7 @@ module IncidentIo
       attr_reader selected_rota_id: String?
       # Controls what type of entity this target identifies, such as EscalationPolicy or User One of: schedule, user, slack_channel, msteams_channel.
       attr_reader type: String?
-      # The urgency of this escalation path target One of: high, low.
+      # The interruption level we notify this target at: high or low One of: high, low.
       attr_reader urgency: String?
 
       def self.new: (

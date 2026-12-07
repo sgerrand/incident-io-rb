@@ -282,7 +282,7 @@
       "grace_period_minutes"
     ],
     "body": true,
-    "null_body_key": null,
+    "null_body_key": "expires_at",
     "idempotency_key": false,
     "result": {
       "kind": "json",
@@ -2131,6 +2131,81 @@
     }
   },
   {
+    "operation_id": "Alert Attachments V2#Create",
+    "version": "v2",
+    "resource": "alert_attachments",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/alert_attachments",
+    "path_args": [],
+    "keyword_args": {
+      "url": "url-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "url"
+    ],
+    "body": true,
+    "null_body_key": "alert_group_id",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_attachment",
+      "items_key": null,
+      "model": "AlertAttachmentV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Attachments V2#Delete",
+    "version": "v2",
+    "resource": "alert_attachments",
+    "method": "delete",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v2/alert_attachments/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Attachments V2#List",
+    "version": "v2",
+    "resource": "alert_attachments",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/alert_attachments",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "alert_attachments",
+      "model": "AlertAttachmentV2",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Alert Attributes V2#Create",
     "version": "v2",
     "resource": "alert_attributes",
@@ -2506,7 +2581,7 @@
       "template"
     ],
     "body": true,
-    "null_body_key": "auto_resolve_incident_alerts",
+    "null_body_key": "alertmanager_options",
     "idempotency_key": false,
     "result": {
       "kind": "json",
@@ -2610,7 +2685,7 @@
       "template"
     ],
     "body": true,
-    "null_body_key": "auto_resolve_incident_alerts",
+    "null_body_key": "alertmanager_options",
     "idempotency_key": false,
     "result": {
       "kind": "json",
@@ -3214,7 +3289,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "create_allowed_caller",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/call_routes/{call_route_id}/allowed_callers",
     "path_args": [
@@ -3243,7 +3318,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "create_option",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/call_routes/{call_route_id}/options",
     "path_args": [
@@ -3278,7 +3353,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "destroy_allowed_caller",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "delete",
     "path": "/v2/call_routes/{call_route_id}/allowed_callers/{id}",
     "path_args": [
@@ -3304,7 +3379,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "destroy_option",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "delete",
     "path": "/v2/call_routes/{call_route_id}/options/{id}",
     "path_args": [
@@ -3330,7 +3405,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "list",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes",
     "path_args": [],
@@ -3353,7 +3428,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "list_allowed_callers",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes/{call_route_id}/allowed_callers",
     "path_args": [
@@ -3378,7 +3453,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "list_options",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes/{call_route_id}/options",
     "path_args": [
@@ -3403,7 +3478,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "show",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes/{id}",
     "path_args": [
@@ -3428,7 +3503,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "show_allowed_caller",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes/{call_route_id}/allowed_callers/{id}",
     "path_args": [
@@ -3454,7 +3529,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "show_option",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/call_routes/{call_route_id}/options/{id}",
     "path_args": [
@@ -3480,7 +3555,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "update",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "put",
     "path": "/v2/call_routes/{id}",
     "path_args": [
@@ -3519,7 +3594,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "update_allowed_caller",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "put",
     "path": "/v2/call_routes/{call_route_id}/allowed_callers/{id}",
     "path_args": [
@@ -3549,7 +3624,7 @@
     "version": "v2",
     "resource": "call_routes",
     "method": "update_option",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "put",
     "path": "/v2/call_routes/{call_route_id}/options/{id}",
     "path_args": [
@@ -4110,7 +4185,7 @@
     "version": "v2",
     "resource": "escalation_path_templates",
     "method": "create",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalation_path_templates",
     "path_args": [],
@@ -4141,7 +4216,7 @@
     "version": "v2",
     "resource": "escalation_path_templates",
     "method": "destroy",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "delete",
     "path": "/v2/escalation_path_templates/{id}",
     "path_args": [
@@ -4166,7 +4241,7 @@
     "version": "v2",
     "resource": "escalation_path_templates",
     "method": "list",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/escalation_path_templates",
     "path_args": [],
@@ -4189,7 +4264,7 @@
     "version": "v2",
     "resource": "escalation_path_templates",
     "method": "show",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/escalation_path_templates/{id}",
     "path_args": [
@@ -4214,7 +4289,7 @@
     "version": "v2",
     "resource": "escalation_path_templates",
     "method": "update",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "put",
     "path": "/v2/escalation_path_templates/{id}",
     "path_args": [
@@ -4243,11 +4318,148 @@
     }
   },
   {
+    "operation_id": "Escalation Paths V2#Create",
+    "version": "v2",
+    "resource": "escalation_paths",
+    "method": "create",
+    "deprecated": true,
+    "http_method": "post",
+    "path": "/v2/escalation_paths",
+    "path_args": [],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "kind",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V2#Destroy",
+    "version": "v2",
+    "resource": "escalation_paths",
+    "method": "destroy",
+    "deprecated": true,
+    "http_method": "delete",
+    "path": "/v2/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V2#List",
+    "version": "v2",
+    "resource": "escalation_paths",
+    "method": "list",
+    "deprecated": true,
+    "http_method": "get",
+    "path": "/v2/escalation_paths",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "escalation_paths",
+      "model": "EscalationPathV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V2#Show",
+    "version": "v2",
+    "resource": "escalation_paths",
+    "method": "show",
+    "deprecated": true,
+    "http_method": "get",
+    "path": "/v2/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V2#Update",
+    "version": "v2",
+    "resource": "escalation_paths",
+    "method": "update",
+    "deprecated": true,
+    "http_method": "put",
+    "path": "/v2/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "kind",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV2",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Escalations V2#CancelEscalation",
     "version": "v2",
     "resource": "escalations",
     "method": "cancel_escalation",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalations/{id}/actions/cancel",
     "path_args": [
@@ -4272,7 +4484,7 @@
     "version": "v2",
     "resource": "escalations",
     "method": "check_escalation_permissions",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalations/{escalation_id}/actions/check_permissions",
     "path_args": [
@@ -4303,7 +4515,7 @@
     "version": "v2",
     "resource": "escalations",
     "method": "create",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalations",
     "path_args": [],
@@ -4326,67 +4538,11 @@
     }
   },
   {
-    "operation_id": "Escalations V2#CreatePath",
-    "version": "v2",
-    "resource": "escalations",
-    "method": "create_path",
-    "deprecated": false,
-    "http_method": "post",
-    "path": "/v2/escalation_paths",
-    "path_args": [],
-    "keyword_args": {
-      "name": "name-value",
-      "path": [
-        {}
-      ]
-    },
-    "query_keys": [],
-    "body_keys": [
-      "name",
-      "path"
-    ],
-    "body": true,
-    "null_body_key": "kind",
-    "idempotency_key": false,
-    "result": {
-      "kind": "json",
-      "unwrap": "escalation_path",
-      "items_key": null,
-      "model": "EscalationPathV2",
-      "depth": 0
-    }
-  },
-  {
-    "operation_id": "Escalations V2#DestroyPath",
-    "version": "v2",
-    "resource": "escalations",
-    "method": "destroy_path",
-    "deprecated": false,
-    "http_method": "delete",
-    "path": "/v2/escalation_paths/{id}",
-    "path_args": [
-      "id-value"
-    ],
-    "keyword_args": {},
-    "query_keys": [],
-    "body_keys": [],
-    "body": false,
-    "null_body_key": null,
-    "idempotency_key": false,
-    "result": {
-      "kind": "none",
-      "unwrap": null,
-      "items_key": null,
-      "model": null,
-      "depth": 0
-    }
-  },
-  {
     "operation_id": "Escalations V2#List",
     "version": "v2",
     "resource": "escalations",
     "method": "list",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/escalations",
     "path_args": [],
@@ -4405,34 +4561,11 @@
     }
   },
   {
-    "operation_id": "Escalations V2#ListPaths",
-    "version": "v2",
-    "resource": "escalations",
-    "method": "list_paths",
-    "deprecated": false,
-    "http_method": "get",
-    "path": "/v2/escalation_paths",
-    "path_args": [],
-    "keyword_args": {},
-    "query_keys": [],
-    "body_keys": [],
-    "body": false,
-    "null_body_key": null,
-    "idempotency_key": false,
-    "result": {
-      "kind": "paginated",
-      "unwrap": null,
-      "items_key": "escalation_paths",
-      "model": "EscalationPathV2",
-      "depth": 0
-    }
-  },
-  {
     "operation_id": "Escalations V2#ReassignEscalation",
     "version": "v2",
     "resource": "escalations",
     "method": "reassign_escalation",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalations/{escalation_id}/actions/reassign",
     "path_args": [
@@ -4457,7 +4590,7 @@
     "version": "v2",
     "resource": "escalations",
     "method": "respond_escalation",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "post",
     "path": "/v2/escalations/{escalation_id}/actions/respond",
     "path_args": [
@@ -4486,7 +4619,7 @@
     "version": "v2",
     "resource": "escalations",
     "method": "show",
-    "deprecated": false,
+    "deprecated": true,
     "http_method": "get",
     "path": "/v2/escalations/{id}",
     "path_args": [
@@ -4503,64 +4636,6 @@
       "unwrap": "escalation",
       "items_key": null,
       "model": "EscalationV2",
-      "depth": 0
-    }
-  },
-  {
-    "operation_id": "Escalations V2#ShowPath",
-    "version": "v2",
-    "resource": "escalations",
-    "method": "show_path",
-    "deprecated": false,
-    "http_method": "get",
-    "path": "/v2/escalation_paths/{id}",
-    "path_args": [
-      "id-value"
-    ],
-    "keyword_args": {},
-    "query_keys": [],
-    "body_keys": [],
-    "body": false,
-    "null_body_key": null,
-    "idempotency_key": false,
-    "result": {
-      "kind": "json",
-      "unwrap": "escalation_path",
-      "items_key": null,
-      "model": "EscalationPathV2",
-      "depth": 0
-    }
-  },
-  {
-    "operation_id": "Escalations V2#UpdatePath",
-    "version": "v2",
-    "resource": "escalations",
-    "method": "update_path",
-    "deprecated": false,
-    "http_method": "put",
-    "path": "/v2/escalation_paths/{id}",
-    "path_args": [
-      "id-value"
-    ],
-    "keyword_args": {
-      "name": "name-value",
-      "path": [
-        {}
-      ]
-    },
-    "query_keys": [],
-    "body_keys": [
-      "name",
-      "path"
-    ],
-    "body": true,
-    "null_body_key": "kind",
-    "idempotency_key": false,
-    "result": {
-      "kind": "json",
-      "unwrap": "escalation_path",
-      "items_key": null,
-      "model": "EscalationPathV2",
       "depth": 0
     }
   },
@@ -4729,6 +4804,168 @@
     }
   },
   {
+    "operation_id": "Glossary Entries V2#Create",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/glossary_entries",
+    "path_args": [],
+    "keyword_args": {
+      "description": "description-value",
+      "item": "item-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "description",
+      "item"
+    ],
+    "body": true,
+    "null_body_key": "after",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "glossary_entry",
+      "items_key": null,
+      "model": "GlossaryEntryV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Glossary Entries V2#Destroy",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "destroy",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v2/glossary_entries/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Glossary Entries V2#List",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/glossary_entries",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "glossary_entries",
+      "model": "GlossaryEntryV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Glossary Entries V2#Show",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/glossary_entries/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "glossary_entry",
+      "items_key": null,
+      "model": "GlossaryEntryV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Glossary Entries V2#Update",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v2/glossary_entries/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "description": "description-value",
+      "item": "item-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "description",
+      "item"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "glossary_entry",
+      "items_key": null,
+      "model": "GlossaryEntryV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Glossary Entries V2#UpdateRanks",
+    "version": "v2",
+    "resource": "glossary_entries",
+    "method": "update_ranks",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v2/glossary_entries/actions/update_ranks",
+    "path_args": [],
+    "keyword_args": {
+      "rank_updates": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "rank_updates"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "glossary_entries",
+      "items_key": null,
+      "model": "GlossaryEntryV2",
+      "depth": 1
+    }
+  },
+  {
     "operation_id": "Heartbeat V2#Ping",
     "version": "v2",
     "resource": "heartbeat",
@@ -4829,6 +5066,29 @@
       "unwrap": null,
       "items_key": null,
       "model": "IncidentParticipantWorkloadsListResultV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "IncidentParticipantWorkloads V2#ListHours",
+    "version": "v2",
+    "resource": "incident_participant_workloads",
+    "method": "list_hours",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/incident_participant_workload_hours",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "incident_participant_workload_hours",
+      "model": "IncidentParticipantWorkloadHourV2",
       "depth": 0
     }
   },
@@ -5182,6 +5442,39 @@
     }
   },
   {
+    "operation_id": "Incidents V2#ConnectExternalIssue",
+    "version": "v2",
+    "resource": "incidents",
+    "method": "connect_external_issue",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/incidents/{id}/actions/connect_external_issue",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "issue_template_id": "issue_template_id-value",
+      "provider": "asana",
+      "url": "url-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "issue_template_id",
+      "provider",
+      "url"
+    ],
+    "body": true,
+    "null_body_key": "replace",
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Incidents V2#Create",
     "version": "v2",
     "resource": "incidents",
@@ -5315,6 +5608,89 @@
       "unwrap": "incident",
       "items_key": null,
       "model": "IncidentV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Managed Resources V2#CreateManagedResource",
+    "version": "v2",
+    "resource": "managed_resources",
+    "method": "create_managed_resource",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/managed_resources",
+    "path_args": [],
+    "keyword_args": {
+      "annotations": {
+        "one_of": [
+          "annotations-value"
+        ]
+      },
+      "resource_id": "resource_id-value",
+      "resource_type": "access_grant"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "annotations",
+      "resource_id",
+      "resource_type"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "managed_resource",
+      "items_key": null,
+      "model": "ManagedResourceV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "On-call Notification Pauses V2#List",
+    "version": "v2",
+    "resource": "on_call_notification_pauses",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/on_call_notification_pauses",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "on_call_notification_pauses",
+      "model": "OnCallNotificationPauseV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "On-call Notification Pauses V2#Show",
+    "version": "v2",
+    "resource": "on_call_notification_pauses",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/on_call_notification_pauses/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "on_call_notification_pause",
+      "items_key": null,
+      "model": "OnCallNotificationPauseV2",
       "depth": 0
     }
   },
@@ -7073,6 +7449,135 @@
     }
   },
   {
+    "operation_id": "Status Page Components V2#Create",
+    "version": "v2",
+    "resource": "status_page_components",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/status_page_components",
+    "path_args": [],
+    "keyword_args": {
+      "name": "name-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name"
+    ],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "status_page_component",
+      "items_key": null,
+      "model": "StatusPageComponentV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Status Page Components V2#Destroy",
+    "version": "v2",
+    "resource": "status_page_components",
+    "method": "destroy",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v2/status_page_components/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Status Page Components V2#List",
+    "version": "v2",
+    "resource": "status_page_components",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/status_page_components",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "status_page_components",
+      "items_key": null,
+      "model": "StatusPageComponentV2",
+      "depth": 1
+    }
+  },
+  {
+    "operation_id": "Status Page Components V2#Show",
+    "version": "v2",
+    "resource": "status_page_components",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/status_page_components/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "status_page_component",
+      "items_key": null,
+      "model": "StatusPageComponentV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Status Page Components V2#Update",
+    "version": "v2",
+    "resource": "status_page_components",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v2/status_page_components/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "name": "name-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name"
+    ],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "status_page_component",
+      "items_key": null,
+      "model": "StatusPageComponentV2",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Status Pages V2#CreateStatusPageIncident",
     "version": "v2",
     "resource": "status_pages",
@@ -7405,6 +7910,32 @@
     }
   },
   {
+    "operation_id": "Status Pages V2#ShowStatusPageCustomerPage",
+    "version": "v2",
+    "resource": "status_pages",
+    "method": "show_status_page_customer_page",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v2/status_pages/{status_page_id}/customers/{customer_id}",
+    "path_args": [
+      "status_page_id-value",
+      "customer_id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "customer_page",
+      "items_key": null,
+      "model": "StatusPageCustomerPageV2",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Status Pages V2#ShowStatusPageIncident",
     "version": "v2",
     "resource": "status_pages",
@@ -7473,9 +8004,9 @@
     "idempotency_key": false,
     "result": {
       "kind": "json",
-      "unwrap": "current_structure",
+      "unwrap": null,
       "items_key": null,
-      "model": "StatusPageStructureV2",
+      "model": "StatusPagesShowStatusPageStructureResultV2",
       "depth": 0
     }
   },
@@ -7637,6 +8168,31 @@
       "items_key": null,
       "model": "OnCallNotificationRulePublicV2",
       "depth": 1
+    }
+  },
+  {
+    "operation_id": "Users V2#RevokeSessions",
+    "version": "v2",
+    "resource": "users",
+    "method": "revoke_sessions",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v2/users/{id}/actions/revoke_sessions",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
     }
   },
   {
@@ -8079,6 +8635,137 @@
     }
   },
   {
+    "operation_id": "Alert Grouping Preferences V3#Create",
+    "version": "v3",
+    "resource": "alert_grouping_preferences",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/alert_grouping_preferences",
+    "path_args": [],
+    "keyword_args": {
+      "default": {},
+      "kind": "default"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "default",
+      "kind"
+    ],
+    "body": true,
+    "null_body_key": "branches",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_grouping_preference",
+      "items_key": null,
+      "model": "AlertGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Grouping Preferences V3#Delete",
+    "version": "v3",
+    "resource": "alert_grouping_preferences",
+    "method": "delete",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/alert_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Grouping Preferences V3#List",
+    "version": "v3",
+    "resource": "alert_grouping_preferences",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/alert_grouping_preferences",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "alert_grouping_preferences",
+      "model": "AlertGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Grouping Preferences V3#Show",
+    "version": "v3",
+    "resource": "alert_grouping_preferences",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/alert_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_grouping_preference",
+      "items_key": null,
+      "model": "AlertGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Grouping Preferences V3#Update",
+    "version": "v3",
+    "resource": "alert_grouping_preferences",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/alert_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "default": {}
+    },
+    "query_keys": [],
+    "body_keys": [
+      "default"
+    ],
+    "body": true,
+    "null_body_key": "branches",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_grouping_preference",
+      "items_key": null,
+      "model": "AlertGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Alert Routes V3#Create",
     "version": "v3",
     "resource": "alert_routes",
@@ -8254,6 +8941,543 @@
       "unwrap": "alert_route",
       "items_key": null,
       "model": "AlertRouteV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Rules V3#Create",
+    "version": "v3",
+    "resource": "alert_rules",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/alert_rules",
+    "path_args": [],
+    "keyword_args": {
+      "blocks": [
+        {}
+      ],
+      "kind": "required"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "blocks",
+      "kind"
+    ],
+    "body": true,
+    "null_body_key": "expressions",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_rule_set",
+      "items_key": null,
+      "model": "AlertRuleSetV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Rules V3#Delete",
+    "version": "v3",
+    "resource": "alert_rules",
+    "method": "delete",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/alert_rules/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Rules V3#List",
+    "version": "v3",
+    "resource": "alert_rules",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/alert_rules",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "alert_rule_sets",
+      "model": "AlertRuleSetV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Rules V3#Show",
+    "version": "v3",
+    "resource": "alert_rules",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/alert_rules/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_rule_set",
+      "items_key": null,
+      "model": "AlertRuleSetV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Alert Rules V3#Update",
+    "version": "v3",
+    "resource": "alert_rules",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/alert_rules/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "blocks": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "blocks"
+    ],
+    "body": true,
+    "null_body_key": "expressions",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "alert_rule_set",
+      "items_key": null,
+      "model": "AlertRuleSetV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#CreateAllowedCaller",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "create_allowed_caller",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/call_routes/{call_route_id}/allowed_callers",
+    "path_args": [
+      "call_route_id-value"
+    ],
+    "keyword_args": {
+      "phone_number": "phone_number-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "phone_number"
+    ],
+    "body": true,
+    "null_body_key": "name",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "allowed_caller",
+      "items_key": null,
+      "model": "CallRouteAllowedCallerV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#CreateOption",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "create_option",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/call_routes/{call_route_id}/options",
+    "path_args": [
+      "call_route_id-value"
+    ],
+    "keyword_args": {
+      "digit": "1",
+      "path": [
+        {}
+      ],
+      "prompt": "prompt-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "digit",
+      "path",
+      "prompt"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "option",
+      "items_key": null,
+      "model": "CallRouteOptionV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#DestroyAllowedCaller",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "destroy_allowed_caller",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/call_routes/{call_route_id}/allowed_callers/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#DestroyOption",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "destroy_option",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/call_routes/{call_route_id}/options/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#List",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "call_routes",
+      "model": "CallRouteV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#ListAllowedCallers",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "list_allowed_callers",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes/{call_route_id}/allowed_callers",
+    "path_args": [
+      "call_route_id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "allowed_callers",
+      "items_key": null,
+      "model": "CallRouteAllowedCallerV2",
+      "depth": 1
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#ListOptions",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "list_options",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes/{call_route_id}/options",
+    "path_args": [
+      "call_route_id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "options",
+      "items_key": null,
+      "model": "CallRouteOptionV3",
+      "depth": 1
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#Show",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "call_route",
+      "items_key": null,
+      "model": "CallRouteV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#ShowAllowedCaller",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "show_allowed_caller",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes/{call_route_id}/allowed_callers/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "allowed_caller",
+      "items_key": null,
+      "model": "CallRouteAllowedCallerV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#ShowOption",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "show_option",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/call_routes/{call_route_id}/options/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "option",
+      "items_key": null,
+      "model": "CallRouteOptionV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#Update",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/call_routes/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "custom_language": "en-US",
+      "name": "name-value",
+      "path": [
+        {}
+      ],
+      "responder_caller_id": "route_number",
+      "use_caller_allowlist": true
+    },
+    "query_keys": [],
+    "body_keys": [
+      "custom_language",
+      "name",
+      "path",
+      "responder_caller_id",
+      "use_caller_allowlist"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "call_route",
+      "items_key": null,
+      "model": "CallRouteV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#UpdateAllowedCaller",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "update_allowed_caller",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/call_routes/{call_route_id}/allowed_callers/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {
+      "phone_number": "phone_number-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "phone_number"
+    ],
+    "body": true,
+    "null_body_key": "name",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "allowed_caller",
+      "items_key": null,
+      "model": "CallRouteAllowedCallerV2",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Call Routes V3#UpdateOption",
+    "version": "v3",
+    "resource": "call_routes",
+    "method": "update_option",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/call_routes/{call_route_id}/options/{id}",
+    "path_args": [
+      "call_route_id-value",
+      "id-value"
+    ],
+    "keyword_args": {
+      "digit": "1",
+      "path": [
+        {}
+      ],
+      "prompt": "prompt-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "digit",
+      "path",
+      "prompt"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "option",
+      "items_key": null,
+      "model": "CallRouteOptionV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Catalog V3#BulkArchiveEntries",
+    "version": "v3",
+    "resource": "catalog",
+    "method": "bulk_archive_entries",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/catalog_entries/actions/bulk_archive",
+    "path_args": [],
+    "keyword_args": {
+      "catalog_type_id": "catalog_type_id-value",
+      "entry_ids": [
+        "entry_ids-value"
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "catalog_type_id",
+      "entry_ids"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
       "depth": 0
     }
   },
@@ -8627,6 +9851,465 @@
     }
   },
   {
+    "operation_id": "Escalation Path Templates V3#Create",
+    "version": "v3",
+    "resource": "escalation_path_templates",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalation_path_templates",
+    "path_args": [],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path_template",
+      "items_key": null,
+      "model": "EscalationPathTemplateV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Path Templates V3#Destroy",
+    "version": "v3",
+    "resource": "escalation_path_templates",
+    "method": "destroy",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/escalation_path_templates/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Path Templates V3#List",
+    "version": "v3",
+    "resource": "escalation_path_templates",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalation_path_templates",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "escalation_path_templates",
+      "model": "EscalationPathTemplateV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Path Templates V3#Show",
+    "version": "v3",
+    "resource": "escalation_path_templates",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalation_path_templates/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path_template",
+      "items_key": null,
+      "model": "EscalationPathTemplateV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Path Templates V3#Update",
+    "version": "v3",
+    "resource": "escalation_path_templates",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/escalation_path_templates/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path_template",
+      "items_key": null,
+      "model": "EscalationPathTemplateV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V3#Create",
+    "version": "v3",
+    "resource": "escalation_paths",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalation_paths",
+    "path_args": [],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "kind",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V3#Destroy",
+    "version": "v3",
+    "resource": "escalation_paths",
+    "method": "destroy",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V3#List",
+    "version": "v3",
+    "resource": "escalation_paths",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalation_paths",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "escalation_paths",
+      "model": "EscalationPathV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V3#Show",
+    "version": "v3",
+    "resource": "escalation_paths",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalation Paths V3#Update",
+    "version": "v3",
+    "resource": "escalation_paths",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/escalation_paths/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "name": "name-value",
+      "path": [
+        {}
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "name",
+      "path"
+    ],
+    "body": true,
+    "null_body_key": "kind",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation_path",
+      "items_key": null,
+      "model": "EscalationPathV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#CancelEscalation",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "cancel_escalation",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalations/{id}/actions/cancel",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#CheckEscalationPermissions",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "check_escalation_permissions",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalations/{escalation_id}/actions/check_permissions",
+    "path_args": [
+      "escalation_id-value"
+    ],
+    "keyword_args": {
+      "user_ids": [
+        "user_ids-value"
+      ]
+    },
+    "query_keys": [],
+    "body_keys": [
+      "user_ids"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "response_options",
+      "items_key": null,
+      "model": "EscalationUserResponseOptionsV2",
+      "depth": 1
+    }
+  },
+  {
+    "operation_id": "Escalations V3#Create",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalations",
+    "path_args": [],
+    "keyword_args": {
+      "title": "title-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "title"
+    ],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": true,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation",
+      "items_key": null,
+      "model": "EscalationV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#List",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalations",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "escalations",
+      "model": "EscalationV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#ReassignEscalation",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "reassign_escalation",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalations/{escalation_id}/actions/reassign",
+    "path_args": [
+      "escalation_id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": true,
+    "null_body_key": "description",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation",
+      "items_key": null,
+      "model": "EscalationV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#RespondEscalation",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "respond_escalation",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/escalations/{escalation_id}/actions/respond",
+    "path_args": [
+      "escalation_id-value"
+    ],
+    "keyword_args": {
+      "response": "ack"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "response"
+    ],
+    "body": true,
+    "null_body_key": "snooze_details",
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Escalations V3#Show",
+    "version": "v3",
+    "resource": "escalations",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/escalations/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "escalation",
+      "items_key": null,
+      "model": "EscalationV3",
+      "depth": 0
+    }
+  },
+  {
     "operation_id": "Follow-ups V3#ConnectExternalIssue",
     "version": "v3",
     "resource": "follow_ups",
@@ -8816,6 +10499,276 @@
       "unwrap": "follow_up",
       "items_key": null,
       "model": "FollowUpV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Incident Forms V3#Create",
+    "version": "v3",
+    "resource": "incident_forms",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/incident_forms",
+    "path_args": [],
+    "keyword_args": {
+      "expressions": [
+        {}
+      ],
+      "form_type": "declare"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "expressions",
+      "form_type"
+    ],
+    "body": true,
+    "null_body_key": "incident_type_id",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "incident_form",
+      "items_key": null,
+      "model": "IncidentFormV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Incident Forms V3#Delete",
+    "version": "v3",
+    "resource": "incident_forms",
+    "method": "delete",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/incident_forms/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Incident Forms V3#List",
+    "version": "v3",
+    "resource": "incident_forms",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/incident_forms",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "incident_forms",
+      "model": "IncidentFormV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Incident Forms V3#Show",
+    "version": "v3",
+    "resource": "incident_forms",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/incident_forms/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "incident_form",
+      "items_key": null,
+      "model": "IncidentFormV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Incident Forms V3#Update",
+    "version": "v3",
+    "resource": "incident_forms",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/incident_forms/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "expressions": [
+        {}
+      ],
+      "form_type": "declare"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "expressions",
+      "form_type"
+    ],
+    "body": true,
+    "null_body_key": "incident_type_id",
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "incident_form",
+      "items_key": null,
+      "model": "IncidentFormV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Team Grouping Preferences V3#Create",
+    "version": "v3",
+    "resource": "team_grouping_preferences",
+    "method": "create",
+    "deprecated": false,
+    "http_method": "post",
+    "path": "/v3/team_grouping_preferences",
+    "path_args": [],
+    "keyword_args": {
+      "default": {},
+      "team_id": "team_id-value"
+    },
+    "query_keys": [],
+    "body_keys": [
+      "default",
+      "team_id"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "team_grouping_preference",
+      "items_key": null,
+      "model": "TeamGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Team Grouping Preferences V3#Delete",
+    "version": "v3",
+    "resource": "team_grouping_preferences",
+    "method": "delete",
+    "deprecated": false,
+    "http_method": "delete",
+    "path": "/v3/team_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "none",
+      "unwrap": null,
+      "items_key": null,
+      "model": null,
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Team Grouping Preferences V3#List",
+    "version": "v3",
+    "resource": "team_grouping_preferences",
+    "method": "list",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/team_grouping_preferences",
+    "path_args": [],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "paginated",
+      "unwrap": null,
+      "items_key": "team_grouping_preferences",
+      "model": "TeamGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Team Grouping Preferences V3#Show",
+    "version": "v3",
+    "resource": "team_grouping_preferences",
+    "method": "show",
+    "deprecated": false,
+    "http_method": "get",
+    "path": "/v3/team_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {},
+    "query_keys": [],
+    "body_keys": [],
+    "body": false,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "team_grouping_preference",
+      "items_key": null,
+      "model": "TeamGroupingPreferenceV3",
+      "depth": 0
+    }
+  },
+  {
+    "operation_id": "Team Grouping Preferences V3#Update",
+    "version": "v3",
+    "resource": "team_grouping_preferences",
+    "method": "update",
+    "deprecated": false,
+    "http_method": "put",
+    "path": "/v3/team_grouping_preferences/{id}",
+    "path_args": [
+      "id-value"
+    ],
+    "keyword_args": {
+      "default": {},
+      "version": 1
+    },
+    "query_keys": [],
+    "body_keys": [
+      "default",
+      "version"
+    ],
+    "body": true,
+    "null_body_key": null,
+    "idempotency_key": false,
+    "result": {
+      "kind": "json",
+      "unwrap": "team_grouping_preference",
+      "items_key": null,
+      "model": "TeamGroupingPreferenceV3",
       "depth": 0
     }
   },

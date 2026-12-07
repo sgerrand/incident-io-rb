@@ -27,6 +27,9 @@ module IncidentIo
           ?request_options: request_options
         ) -> Array[Models::OnCallNotificationRulePublicV2]
 
+        # Sign a user out of everywhere they're logged in: dashboard, plus any mobile…
+        def revoke_sessions: (String id, ?request_options: request_options) -> nil
+
         # Get a single user
         def show: (String id, ?request_options: request_options) -> Models::UserWithRolesV2
 

@@ -122,6 +122,8 @@ module IncidentIo
 
         # Archives a catalog entry
         #
+        # Archives a catalog entry. If alert rules depend on the entry, the request fails with a 422 that lists those rules.
+        #
         # Endpoint: `DELETE /v2/catalog_entries/{id}`. Scopes: catalog_entries.destroy.
         #
         # @deprecated Use `client.catalog.destroy_entry` instead.
@@ -258,7 +260,7 @@ module IncidentIo
 
         # Updates an existing catalog entry
         #
-        # Endpoint: `PUT /v2/catalog_entries/{id}`. Scopes: catalog_entries.edit.
+        # Endpoint: `PUT /v2/catalog_entries/{id}`. Scopes: catalog_entries.update.
         #
         # @deprecated Use `client.catalog.update_entry` instead.
         # @param id [String] ID of this catalog entry.
@@ -292,7 +294,7 @@ module IncidentIo
         #
         # Updates an existing catalog type. The schema must be updated using the UpdateTypeSchema endpoint.
         #
-        # Endpoint: `PUT /v2/catalog_types/{id}`. Scopes: catalog_types.edit.
+        # Endpoint: `PUT /v2/catalog_types/{id}`. Scopes: catalog_types.update.
         #
         # @deprecated Use `client.catalog.update_type` instead.
         # @param id [String] ID of this catalog type.
@@ -349,7 +351,7 @@ module IncidentIo
         # By allowing the creation of types without a schema, they can be created in any order, but it
         # means that you need to make a separate call to this endpoint to update the schema.
         #
-        # Endpoint: `POST /v2/catalog_types/{id}/actions/update_schema`. Scopes: catalog_types.edit.
+        # Endpoint: `POST /v2/catalog_types/{id}/actions/update_schema`. Scopes: catalog_types.update.
         #
         # @deprecated Use `client.catalog.update_type_schema` instead.
         # @param id [String] ID of this catalog type.

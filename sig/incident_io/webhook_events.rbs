@@ -9,7 +9,9 @@ module IncidentIo
     type data = Models::ActionV1
               | Models::AlertV2
               | Models::EscalationV2
+              | Models::EscalationV3
               | Models::EscalationWithStatusChangeV2
+              | Models::EscalationWithStatusChangeV3
               | Models::FollowUpV2
               | Models::IncidentWithStatusChangeV2
               | Models::PostmortemDocumentWithStatusChangeV1

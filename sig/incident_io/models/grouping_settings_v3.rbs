@@ -9,6 +9,8 @@ module IncidentIo
 
       # Use AI to group similar looking alerts.
       attr_reader ai_enabled: bool?
+      # Optional instructions the model follows when AI groups alerts on this route, such as how the systems you run relate to each other.
+      attr_reader ai_instructions: String?
       # Whether grouping is enabled
       attr_reader enabled: bool?
       # Which attributes should this alert route use to group alerts?
@@ -20,6 +22,7 @@ module IncidentIo
 
       def self.new: (
         ?ai_enabled: bool?,
+        ?ai_instructions: String?,
         ?enabled: bool?,
         ?grouping_keys: Array[GroupingKeyV3]?,
         ?window_seconds: Integer?,
@@ -29,6 +32,7 @@ module IncidentIo
 
       def initialize: (
         ?ai_enabled: bool?,
+        ?ai_instructions: String?,
         ?enabled: bool?,
         ?grouping_keys: Array[GroupingKeyV3]?,
         ?window_seconds: Integer?,
@@ -38,6 +42,7 @@ module IncidentIo
 
       def with: (
         ?ai_enabled: bool?,
+        ?ai_instructions: String?,
         ?enabled: bool?,
         ?grouping_keys: Array[GroupingKeyV3]?,
         ?window_seconds: Integer?,

@@ -28,7 +28,7 @@ module IncidentIo
         #
         # This will not work if the follow-up is already connected to an external issue.
         #
-        # Endpoint: `POST /v2/follow_ups/{id}/actions/connect_external_issue`. Scopes: follow_ups.connect_external_issue.
+        # Endpoint: `POST /v2/follow_ups/{id}/actions/connect_external_issue`. Scopes: follow_up_external_issues.create.
         #
         # @deprecated Use `client.follow_ups.connect_external_issue` instead.
         # @param id [String] Unique identifier for the follow-up.

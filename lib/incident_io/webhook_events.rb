@@ -11,10 +11,14 @@ module IncidentIo
       "private_alert.alert_created_v1" => :WebhookPrivateResourceV2,
       # This webhook is emitted whenever a private alert is resolved.
       "private_alert.alert_resolved_v1" => :WebhookPrivateResourceV2,
-      # This webhook is emitted whenever a private escalation is created.
+      # Deprecated: subscribe to private_escalation.escalation_created_v2 instead.
       "private_escalation.escalation_created_v1" => :WebhookPrivateResourceV2,
-      # This webhook is emitted whenever a private escalation changes status.
+      # This webhook is emitted whenever a private escalation is created.
+      "private_escalation.escalation_created_v2" => :WebhookPrivateResourceV2,
+      # Deprecated: subscribe to private_escalation.escalation_status_updated_v2 instead.
       "private_escalation.escalation_status_updated_v1" => :WebhookPrivateResourceV2,
+      # This webhook is emitted whenever a private escalation changes status.
+      "private_escalation.escalation_status_updated_v2" => :WebhookPrivateResourceV2,
       # This webhook is emitted whenever a follow-up for a private incident is created.
       "private_incident.action_created_v1" => :WebhookPrivateResourceV2,
       # This webhook is emitted whenever a follow-up for a private incident is updated.
@@ -41,10 +45,14 @@ module IncidentIo
       "public_alert.alert_created_v1" => :AlertV2,
       # This webhook is emitted whenever an alert is resolved.
       "public_alert.alert_resolved_v1" => :AlertV2,
-      # This webhook is emitted whenever an escalation is created.
+      # Deprecated: subscribe to public_escalation.escalation_created_v2 instead.
       "public_escalation.escalation_created_v1" => :EscalationV2,
-      # This webhook is emitted whenever an escalation changes status.
+      # This webhook is emitted whenever an escalation is created.
+      "public_escalation.escalation_created_v2" => :EscalationV3,
+      # Deprecated: subscribe to public_escalation.escalation_status_updated_v2 instead.
       "public_escalation.escalation_status_updated_v1" => :EscalationWithStatusChangeV2,
+      # This webhook is emitted whenever an escalation changes status.
+      "public_escalation.escalation_status_updated_v2" => :EscalationWithStatusChangeV3,
       # This webhook is emitted whenever a follow-up is created.
       "public_incident.action_created_v1" => :ActionV1,
       # This webhook is emitted whenever a follow-up is updated.

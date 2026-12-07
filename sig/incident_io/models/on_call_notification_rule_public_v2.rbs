@@ -12,17 +12,20 @@ module IncidentIo
       attr_reader delay_seconds: Integer?
       # Unique identifier for this notification rule
       attr_reader id: String?
+      # The interruption level of the pages this rule applies to: high or low.
+      attr_reader interruption_level: String?
       attr_reader method_target: OnCallNotificationRuleMethodTargetPublicV2?
       # The high-level type of notification method.
       attr_reader method_type: String?
       attr_reader phone: OnCallNotificationRulePhoneDetailsPublicV2?
-      # The urgency level this rule applies to One of: high_urgency, low_urgency.
+      # Deprecated: use interruption_level, which always has the same value.
       attr_reader rule_type: String?
 
       def self.new: (
         ?app: OnCallNotificationRuleAppDetailsPublicV2?,
         ?delay_seconds: Integer?,
         ?id: String?,
+        ?interruption_level: String?,
         ?method_target: OnCallNotificationRuleMethodTargetPublicV2?,
         ?method_type: String?,
         ?phone: OnCallNotificationRulePhoneDetailsPublicV2?,
@@ -34,6 +37,7 @@ module IncidentIo
         ?app: OnCallNotificationRuleAppDetailsPublicV2?,
         ?delay_seconds: Integer?,
         ?id: String?,
+        ?interruption_level: String?,
         ?method_target: OnCallNotificationRuleMethodTargetPublicV2?,
         ?method_type: String?,
         ?phone: OnCallNotificationRulePhoneDetailsPublicV2?,
@@ -45,6 +49,7 @@ module IncidentIo
         ?app: OnCallNotificationRuleAppDetailsPublicV2?,
         ?delay_seconds: Integer?,
         ?id: String?,
+        ?interruption_level: String?,
         ?method_target: OnCallNotificationRuleMethodTargetPublicV2?,
         ?method_type: String?,
         ?phone: OnCallNotificationRulePhoneDetailsPublicV2?,

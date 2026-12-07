@@ -6,8 +6,8 @@
 module IncidentIo
   module Models
     UserWithRolesV2 = Model.define(
-      base_role: -> { RBACRoleV2 },
-      custom_roles: [-> { RBACRoleV2 }],
+      base_role: -> { AccessGroupV2 },
+      custom_roles: [-> { AccessGroupV2 }],
       email: :string,
       id: :string,
       is_active: :boolean,
@@ -20,10 +20,10 @@ module IncidentIo
     class UserWithRolesV2
       # @!attribute [r] base_role
       #   The base_role field
-      #   @return [RBACRoleV2, nil]
+      #   @return [AccessGroupV2, nil]
       # @!attribute [r] custom_roles
-      #   The custom_roles field
-      #   @return [Array<RBACRoleV2>, nil]
+      #   The custom access groups the user is in
+      #   @return [Array<AccessGroupV2>, nil]
       # @!attribute [r] email
       #   Email address of the user
       #   @return [String, nil]

@@ -7,7 +7,9 @@ module IncidentIo
   module Models
     PolicyOnCallReadinessV2 = Model.define(
       enforcement: :string,
+      high_interruption_level: [-> { PolicyReadinessRuleV2 }],
       high_urgency: [-> { PolicyReadinessRuleV2 }],
+      low_interruption_level: [-> { PolicyReadinessRuleV2 }],
       low_urgency: [-> { PolicyReadinessRuleV2 }]
     )
 
@@ -16,11 +18,17 @@ module IncidentIo
       # @!attribute [r] enforcement
       #   advisory reports only; blocking also prevents users saving non-compliant…
       #   @return [String, nil]
+      # @!attribute [r] high_interruption_level
+      #   The high interruption level rules the policy requires
+      #   @return [Array<PolicyReadinessRuleV2>, nil]
       # @!attribute [r] high_urgency
-      #   The high_urgency field
+      #   Deprecated: use high_interruption_level, which always has the same value
+      #   @return [Array<PolicyReadinessRuleV2>, nil]
+      # @!attribute [r] low_interruption_level
+      #   The low interruption level rules the policy requires
       #   @return [Array<PolicyReadinessRuleV2>, nil]
       # @!attribute [r] low_urgency
-      #   The low_urgency field
+      #   Deprecated: use low_interruption_level, which always has the same value
       #   @return [Array<PolicyReadinessRuleV2>, nil]
     end
   end

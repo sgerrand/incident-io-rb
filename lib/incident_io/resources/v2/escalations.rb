@@ -6,12 +6,11 @@
 module IncidentIo
   module Resources
     module V2
-      # Create and manage escalation paths, and create, list, filter and respond to escalations.
-      #
-      # With incident.io On-call you can create escalation paths that describe how a page should
-      # be escalated to people and schedules.
+      # Create, list, filter and respond to escalations.
       class Escalations < Resource
-        # Cancel an escalation
+        # Deprecated: use <code>POST /v3/escalations/{id}/actions/cancel</code> instead
+        #
+        # Deprecated: use <code>POST /v3/escalations/{id}/actions/cancel</code> instead.
         #
         # Cancel an escalation.
         #
@@ -26,10 +25,12 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/escalations/{id}/actions/cancel`. Scopes: escalations.cancel.
         #
+        # @deprecated Use `client.escalations.cancel_escalation` instead.
         # @param id [String] Unique ID of the escalation.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [nil]
         def cancel_escalation(id, request_options: {})
+          deprecated!("client.v2.escalations.cancel_escalation", "client.escalations.cancel_escalation")
           request(
             :post,
             path("/v2/escalations/%s/actions/cancel", id),
@@ -37,7 +38,9 @@ module IncidentIo
           )
         end
 
-        # Check whether the given users can currently acknowledge, decline, or snooze…
+        # Deprecated: use <code>POST…
+        #
+        # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/check_permissions</code> instead.
         #
         # Check whether the given users can currently acknowledge, decline, or snooze an escalation.
         #
@@ -48,11 +51,13 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/escalations/{escalation_id}/actions/check_permissions`. Scopes: escalations.view, users.view.
         #
+        # @deprecated Use `client.escalations.check_escalation_permissions` instead.
         # @param escalation_id [String] The ID of the escalation.
         # @param user_ids [Array<String>] The IDs of the users to check response options for.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Array<Models::EscalationUserResponseOptionsV2>]
         def check_escalation_permissions(escalation_id, user_ids:, request_options: {})
+          deprecated!("client.v2.escalations.check_escalation_permissions", "client.escalations.check_escalation_permissions")
           request(
             :post,
             path("/v2/escalations/%s/actions/check_permissions", escalation_id),
@@ -63,19 +68,23 @@ module IncidentIo
           )
         end
 
-        # Create an escalation
+        # Deprecated: use <code>POST /v3/escalations</code> instead
+        #
+        # Deprecated: use <code>POST /v3/escalations</code> instead.
         #
         # Create an escalation.
         #
         # An escalation pages people, either according to an escalation path, or directly to
         # specific users. You must provide either an escalation_path_id OR user_ids, but not both.
         #
-        # When escalating via an escalation path, the escalation will follow the configured path
-        # with its levels and timeouts, using your default [alert
-        # priority](https://app.incident.io/~/settings/alerts/configuration/priorities).
+        # Each escalation pages at your most urgent escalation urgency, and its priority field
+        # returns that urgency's name. To choose a different one, use the V3 endpoint's urgency_id.
         #
-        # When escalating directly to users, they will receive a high-urgency
-        # notification, based on their notification rules.
+        # When escalating via an escalation path, the escalation will follow the configured path
+        # with its levels and timeouts.
+        #
+        # When escalating directly to users, they will be notified at the escalation urgency's
+        # default interruption level (high or low), using the user's notification rules.
         #
         # This endpoint is rate-limited to 60 requests per minute, since it is intended for
         # interactive use cases (for example someone clicking a "escalate to team" button
@@ -89,6 +98,7 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/escalations`. Scopes: escalations.create.
         #
+        # @deprecated Use `client.escalations.create` instead.
         # @param title [String] The title of the escalation. This message will be included in all notifications about this escalation.
         # @param description [String] Additional details about the escalation.
         # @param escalation_path_id [String] ID of the escalation path to follow.
@@ -106,6 +116,7 @@ module IncidentIo
           user_ids: NOT_GIVEN,
           request_options: {}
         )
+          deprecated!("client.v2.escalations.create", "client.escalations.create")
           request(
             :post,
             "/v2/escalations",
@@ -117,80 +128,9 @@ module IncidentIo
           )
         end
 
-        # Create an escalation path
+        # Deprecated: use <code>GET /v3/escalations</code> instead
         #
-        # Create an escalation path.
-        #
-        # An escalation path is a series of steps that describe how a page should be escalated,
-        # represented as graph, supporting conditional branches based on alert priority and working
-        # intervals.
-        #
-        # We recommend you create escalation paths in the incident.io dashboard where our path
-        # builder makes it easy to use conditions and visualise the path.
-        #
-        # Endpoint: `POST /v2/escalation_paths`. Scopes: escalation_paths.create.
-        #
-        # @param name [String] The name of this escalation path, for the user's reference.
-        # @param path [Array<Models::EscalationPathNodePayloadV2, Hash>] The nodes that form the levels and branches of this escalation path.
-        # @param kind [String] Whether this path carries its own nodes, or is built from an escalation path template. One of: standalone, templated.
-        # @param param_bindings [Hash{String => Models::EngineParamBindingPayloadV2}] For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
-        # @param repeat_config [Models::EscalationPathRepeatConfigV2, Hash]
-        # @param team_ids [Array<String>] IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
-        # @param template_id [String] For a templated path, the template to build it from. Required when kind is templated.
-        # @param working_hours [Array<Models::WeekdayIntervalConfigV2, Hash>] The working hours for this escalation path.
-        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
-        # @return [Models::EscalationPathV2]
-        def create_path(
-          name:,
-          path:,
-          kind: NOT_GIVEN,
-          param_bindings: NOT_GIVEN,
-          repeat_config: NOT_GIVEN,
-          team_ids: NOT_GIVEN,
-          template_id: NOT_GIVEN,
-          working_hours: NOT_GIVEN,
-          request_options: {}
-        )
-          request(
-            :post,
-            "/v2/escalation_paths",
-            body: given({
-              kind:,
-              name:,
-              param_bindings:,
-              path:,
-              repeat_config:,
-              team_ids:,
-              template_id:,
-              working_hours:
-            }),
-            unwrap: "escalation_path",
-            model: Models::EscalationPathV2,
-            request_options:
-          )
-        end
-
-        # Archives an escalation path
-        #
-        # Archives an escalation path.
-        #
-        # We recommend you create escalation paths in the incident.io dashboard where our path
-        # builder makes it easy to use conditions and visualise the path.
-        #
-        # Endpoint: `DELETE /v2/escalation_paths/{id}`. Scopes: escalation_paths.destroy.
-        #
-        # @param id [String] Unique identifier for this escalation path.
-        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
-        # @return [nil]
-        def destroy_path(id, request_options: {})
-          request(
-            :delete,
-            path("/v2/escalation_paths/%s", id),
-            request_options:
-          )
-        end
-
-        # List all escalations for your account
+        # Deprecated: use <code>GET /v3/escalations</code> instead.
         #
         # List all escalations for your account.
         #
@@ -260,6 +200,7 @@ module IncidentIo
         #
         # Endpoint: `GET /v2/escalations`. Scopes: escalations.view.
         #
+        # @deprecated Use `client.escalations.list` instead.
         # @param page_size [Integer] Number of escalations to return per page.
         # @param after [String] An escalation's ID. This endpoint will return a list of escalations after this ID in relation to the API response order.
         # @param escalation_path [Hash{String => Array<String>}] Filter on the escalation path for which the escalation was triggered. Accepted operators are 'one_of' and 'not_in'.
@@ -283,6 +224,7 @@ module IncidentIo
           idempotency_key: nil,
           request_options: {}
         )
+          deprecated!("client.v2.escalations.list", "client.escalations.list")
           paginate(
             "/v2/escalations",
             items_key: "escalations",
@@ -302,37 +244,15 @@ module IncidentIo
           )
         end
 
-        # List all escalation paths in your account
+        # Deprecated: use <code>POST…
         #
-        # List all escalation paths in your account.
-        #
-        # An escalation path is a series of steps that describe how a page should be escalated,
-        # represented as a graph, supporting conditional branches based on alert priority and
-        # working intervals.
-        #
-        # Endpoint: `GET /v2/escalation_paths`. Scopes: escalation_paths.view.
-        #
-        # @param page_size [Integer] Integer number of records to return.
-        # @param after [String] An record's ID. This endpoint will return a list of records after this ID in relation to the API response order.
-        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
-        # @return [IncidentIo::Pager<Models::EscalationPathV2>]
-        def list_paths(page_size: nil, after: nil, request_options: {})
-          paginate(
-            "/v2/escalation_paths",
-            items_key: "escalation_paths",
-            query: {page_size:, after:},
-            model: Models::EscalationPathV2,
-            request_options:
-          )
-        end
-
-        # Reassign an escalation to a different escalation path or set of users
+        # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/reassign</code> instead.
         #
         # Reassign an escalation to a different escalation path or set of users.
         #
         # Use this when a page reached the wrong people. Reassigning creates a new escalation
         # aimed at the targets you give, linked back to the original, and carries over the
-        # original's title, description, priority, incident and alert so the page stays attached
+        # original's title, description, escalation urgency, incident and alert so the page stays attached
         # to the same alert and acknowledgements keep grouping under it.
         #
         # You must provide either an escalation_path_id OR user_ids, but not both. Both name
@@ -353,7 +273,7 @@ module IncidentIo
         # To use this API, you will need an API key with the "Create and manage escalations"
         # permission. The reassignment is attributed to the key; to attribute it to one of your
         # users instead, set the X-Incident-User header, which needs the
-        # "api_keys.act_on_behalf_of_users" scope.
+        # "api_keys.act_on_behalf_of_users" scope and no team permissions on the key.
         #
         # If your API key's permissions are scoped to teams, the escalation you're reassigning
         # must be owned by one of those teams, and you can only reassign via an escalation path
@@ -362,6 +282,7 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/escalations/{escalation_id}/actions/reassign`. Scopes: escalations.create.
         #
+        # @deprecated Use `client.escalations.reassign_escalation` instead.
         # @param escalation_id [String] The ID of the escalation to reassign.
         # @param description [String] Additional details about the new escalation. Defaults to the original's description.
         # @param escalation_path_id [String] ID of the escalation path to reassign to.
@@ -379,6 +300,7 @@ module IncidentIo
           user_ids: NOT_GIVEN,
           request_options: {}
         )
+          deprecated!("client.v2.escalations.reassign_escalation", "client.escalations.reassign_escalation")
           request(
             :post,
             path("/v2/escalations/%s/actions/reassign", escalation_id),
@@ -389,7 +311,9 @@ module IncidentIo
           )
         end
 
-        # Respond to an escalation
+        # Deprecated: use <code>POST…
+        #
+        # Deprecated: use <code>POST /v3/escalations/{escalation_id}/actions/respond</code> instead.
         #
         # Respond to an escalation.
         #
@@ -403,12 +327,14 @@ module IncidentIo
         #
         # Endpoint: `POST /v2/escalations/{escalation_id}/actions/respond`. Scopes: escalations.respond.
         #
+        # @deprecated Use `client.escalations.respond_escalation` instead.
         # @param escalation_id [String] The ID of the escalation.
         # @param response [String] Whether to acknowledge, decline or snooze the escalation One of: ack, nack, snooze.
         # @param snooze_details [Models::EscalationRespondSnoozeDetailsPayloadV2, Hash]
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [nil]
         def respond_escalation(escalation_id, response:, snooze_details: NOT_GIVEN, request_options: {})
+          deprecated!("client.v2.escalations.respond_escalation", "client.escalations.respond_escalation")
           request(
             :post,
             path("/v2/escalations/%s/actions/respond", escalation_id),
@@ -417,92 +343,25 @@ module IncidentIo
           )
         end
 
-        # Show a specific escalation
+        # Deprecated: use <code>GET /v3/escalations/{id}</code> instead
+        #
+        # Deprecated: use <code>GET /v3/escalations/{id}</code> instead.
+        #
+        # Show a specific escalation.
         #
         # Endpoint: `GET /v2/escalations/{id}`. Scopes: escalations.view.
         #
+        # @deprecated Use `client.escalations.show` instead.
         # @param id [String] Unique ID of the escalation.
         # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
         # @return [Models::EscalationV2]
         def show(id, request_options: {})
+          deprecated!("client.v2.escalations.show", "client.escalations.show")
           request(
             :get,
             path("/v2/escalations/%s", id),
             unwrap: "escalation",
             model: Models::EscalationV2,
-            request_options:
-          )
-        end
-
-        # Show an escalation path
-        #
-        # Show an escalation path.
-        #
-        # We recommend you create escalation paths in the incident.io dashboard where our path
-        # builder makes it easy to use conditions and visualise the path.
-        #
-        # Endpoint: `GET /v2/escalation_paths/{id}`. Scopes: escalation_paths.view.
-        #
-        # @param id [String] Unique identifier for this escalation path.
-        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
-        # @return [Models::EscalationPathV2]
-        def show_path(id, request_options: {})
-          request(
-            :get,
-            path("/v2/escalation_paths/%s", id),
-            unwrap: "escalation_path",
-            model: Models::EscalationPathV2,
-            request_options:
-          )
-        end
-
-        # Updates an escalation path
-        #
-        # Updates an escalation path.
-        #
-        # We recommend you create escalation paths in the incident.io dashboard where our path
-        # builder makes it easy to use conditions and visualise the path.
-        #
-        # Endpoint: `PUT /v2/escalation_paths/{id}`. Scopes: escalation_paths.update.
-        #
-        # @param id [String] Unique identifier for this escalation path.
-        # @param name [String] The name of this escalation path, for the user's reference.
-        # @param path [Array<Models::EscalationPathNodePayloadV2, Hash>] The nodes that form the levels and branches of this escalation path.
-        # @param kind [String] Whether this path carries its own nodes, or is built from an escalation path template. One of: standalone, templated.
-        # @param param_bindings [Hash{String => Models::EngineParamBindingPayloadV2}] For a templated path, the values to bind to the template's declared parameters, keyed by parameter name.
-        # @param repeat_config [Models::EscalationPathRepeatConfigV2, Hash]
-        # @param team_ids [Array<String>] IDs of the teams that own this escalation path. This will automatically sync escalation paths with the right teams in Catalog. If you have an escalation paths attribute on your Teams, this attribute is required.
-        # @param template_id [String] For a templated path, the template to build it from. Required when kind is templated.
-        # @param working_hours [Array<Models::WeekdayIntervalConfigV2, Hash>] The working hours for this escalation path.
-        # @param request_options [Hash] Per-call options, see IncidentIo::Client#request.
-        # @return [Models::EscalationPathV2]
-        def update_path(
-          id,
-          name:,
-          path:,
-          kind: NOT_GIVEN,
-          param_bindings: NOT_GIVEN,
-          repeat_config: NOT_GIVEN,
-          team_ids: NOT_GIVEN,
-          template_id: NOT_GIVEN,
-          working_hours: NOT_GIVEN,
-          request_options: {}
-        )
-          request(
-            :put,
-            path("/v2/escalation_paths/%s", id),
-            body: given({
-              kind:,
-              name:,
-              param_bindings:,
-              path:,
-              repeat_config:,
-              team_ids:,
-              template_id:,
-              working_hours:
-            }),
-            unwrap: "escalation_path",
-            model: Models::EscalationPathV2,
             request_options:
           )
         end

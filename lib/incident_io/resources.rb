@@ -175,6 +175,7 @@ module IncidentIo
 
     module V2
       autoload :Actions, "#{__dir__}/resources/v2/actions"
+      autoload :AlertAttachments, "#{__dir__}/resources/v2/alert_attachments"
       autoload :AlertAttributes, "#{__dir__}/resources/v2/alert_attributes"
       autoload :AlertEvents, "#{__dir__}/resources/v2/alert_events"
       autoload :AlertRoutes, "#{__dir__}/resources/v2/alert_routes"
@@ -188,8 +189,10 @@ module IncidentIo
       autoload :Catalog, "#{__dir__}/resources/v2/catalog"
       autoload :CustomFields, "#{__dir__}/resources/v2/custom_fields"
       autoload :EscalationPathTemplates, "#{__dir__}/resources/v2/escalation_path_templates"
+      autoload :EscalationPaths, "#{__dir__}/resources/v2/escalation_paths"
       autoload :Escalations, "#{__dir__}/resources/v2/escalations"
       autoload :FollowUps, "#{__dir__}/resources/v2/follow_ups"
+      autoload :GlossaryEntries, "#{__dir__}/resources/v2/glossary_entries"
       autoload :Heartbeat, "#{__dir__}/resources/v2/heartbeat"
       autoload :IncidentActivityLogEntries, "#{__dir__}/resources/v2/incident_activity_log_entries"
       autoload :IncidentParticipantWorkloads, "#{__dir__}/resources/v2/incident_participant_workloads"
@@ -199,6 +202,8 @@ module IncidentIo
       autoload :IncidentTimestamps, "#{__dir__}/resources/v2/incident_timestamps"
       autoload :IncidentUpdates, "#{__dir__}/resources/v2/incident_updates"
       autoload :Incidents, "#{__dir__}/resources/v2/incidents"
+      autoload :ManagedResources, "#{__dir__}/resources/v2/managed_resources"
+      autoload :OnCallNotificationPauses, "#{__dir__}/resources/v2/on_call_notification_pauses"
       autoload :PayConfigs, "#{__dir__}/resources/v2/pay_configs"
       autoload :PayReports, "#{__dir__}/resources/v2/pay_reports"
       autoload :Policies, "#{__dir__}/resources/v2/policies"
@@ -206,6 +211,7 @@ module IncidentIo
       autoload :ScheduleSyncTargets, "#{__dir__}/resources/v2/schedule_sync_targets"
       autoload :Schedules, "#{__dir__}/resources/v2/schedules"
       autoload :Secrets, "#{__dir__}/resources/v2/secrets"
+      autoload :StatusPageComponents, "#{__dir__}/resources/v2/status_page_components"
       autoload :StatusPages, "#{__dir__}/resources/v2/status_pages"
       autoload :Telemetry, "#{__dir__}/resources/v2/telemetry"
       autoload :Users, "#{__dir__}/resources/v2/users"
@@ -219,6 +225,13 @@ module IncidentIo
         # @return [Actions]
         def actions
           resource(Actions)
+        end
+
+        # The v2 alert attachments resource
+        #
+        # @return [AlertAttachments]
+        def alert_attachments
+          resource(AlertAttachments)
         end
 
         # The v2 alert attributes resource
@@ -312,6 +325,13 @@ module IncidentIo
           resource(EscalationPathTemplates)
         end
 
+        # The v2 escalation paths resource
+        #
+        # @return [EscalationPaths]
+        def escalation_paths
+          resource(EscalationPaths)
+        end
+
         # The v2 escalations resource
         #
         # @return [Escalations]
@@ -324,6 +344,13 @@ module IncidentIo
         # @return [FollowUps]
         def follow_ups
           resource(FollowUps)
+        end
+
+        # The v2 glossary entries resource
+        #
+        # @return [GlossaryEntries]
+        def glossary_entries
+          resource(GlossaryEntries)
         end
 
         # The v2 heartbeat resource
@@ -389,6 +416,20 @@ module IncidentIo
           resource(Incidents)
         end
 
+        # The v2 managed resources resource
+        #
+        # @return [ManagedResources]
+        def managed_resources
+          resource(ManagedResources)
+        end
+
+        # The v2 on call notification pauses resource
+        #
+        # @return [OnCallNotificationPauses]
+        def on_call_notification_pauses
+          resource(OnCallNotificationPauses)
+        end
+
         # The v2 pay configs resource
         #
         # @return [PayConfigs]
@@ -438,6 +479,13 @@ module IncidentIo
           resource(Secrets)
         end
 
+        # The v2 status page components resource
+        #
+        # @return [StatusPageComponents]
+        def status_page_components
+          resource(StatusPageComponents)
+        end
+
         # The v2 status pages resource
         #
         # @return [StatusPages]
@@ -477,9 +525,17 @@ module IncidentIo
 
     module V3
       autoload :Actions, "#{__dir__}/resources/v3/actions"
+      autoload :AlertGroupingPreferences, "#{__dir__}/resources/v3/alert_grouping_preferences"
       autoload :AlertRoutes, "#{__dir__}/resources/v3/alert_routes"
+      autoload :AlertRules, "#{__dir__}/resources/v3/alert_rules"
+      autoload :CallRoutes, "#{__dir__}/resources/v3/call_routes"
       autoload :Catalog, "#{__dir__}/resources/v3/catalog"
+      autoload :EscalationPathTemplates, "#{__dir__}/resources/v3/escalation_path_templates"
+      autoload :EscalationPaths, "#{__dir__}/resources/v3/escalation_paths"
+      autoload :Escalations, "#{__dir__}/resources/v3/escalations"
       autoload :FollowUps, "#{__dir__}/resources/v3/follow_ups"
+      autoload :IncidentForms, "#{__dir__}/resources/v3/incident_forms"
+      autoload :TeamGroupingPreferences, "#{__dir__}/resources/v3/team_grouping_preferences"
       autoload :Teams, "#{__dir__}/resources/v3/teams"
 
       # Every v3 resource, e.g. `client.v3.actions`.
@@ -491,11 +547,32 @@ module IncidentIo
           resource(Actions)
         end
 
+        # The v3 alert grouping preferences resource
+        #
+        # @return [AlertGroupingPreferences]
+        def alert_grouping_preferences
+          resource(AlertGroupingPreferences)
+        end
+
         # The v3 alert routes resource
         #
         # @return [AlertRoutes]
         def alert_routes
           resource(AlertRoutes)
+        end
+
+        # The v3 alert rules resource
+        #
+        # @return [AlertRules]
+        def alert_rules
+          resource(AlertRules)
+        end
+
+        # The v3 call routes resource
+        #
+        # @return [CallRoutes]
+        def call_routes
+          resource(CallRoutes)
         end
 
         # The v3 catalog resource
@@ -505,11 +582,46 @@ module IncidentIo
           resource(Catalog)
         end
 
+        # The v3 escalation path templates resource
+        #
+        # @return [EscalationPathTemplates]
+        def escalation_path_templates
+          resource(EscalationPathTemplates)
+        end
+
+        # The v3 escalation paths resource
+        #
+        # @return [EscalationPaths]
+        def escalation_paths
+          resource(EscalationPaths)
+        end
+
+        # The v3 escalations resource
+        #
+        # @return [Escalations]
+        def escalations
+          resource(Escalations)
+        end
+
         # The v3 follow ups resource
         #
         # @return [FollowUps]
         def follow_ups
           resource(FollowUps)
+        end
+
+        # The v3 incident forms resource
+        #
+        # @return [IncidentForms]
+        def incident_forms
+          resource(IncidentForms)
+        end
+
+        # The v3 team grouping preferences resource
+        #
+        # @return [TeamGroupingPreferences]
+        def team_grouping_preferences
+          resource(TeamGroupingPreferences)
         end
 
         # The v3 teams resource
@@ -553,6 +665,13 @@ module IncidentIo
         v3.actions
       end
 
+      # The alert attachments resource, using its newest version (v2)
+      #
+      # @return [V2::AlertAttachments]
+      def alert_attachments
+        v2.alert_attachments
+      end
+
       # The alert attributes resource, using its newest version (v2)
       #
       # @return [V2::AlertAttributes]
@@ -567,6 +686,13 @@ module IncidentIo
         v2.alert_events
       end
 
+      # The alert grouping preferences resource, using its newest version (v3)
+      #
+      # @return [V3::AlertGroupingPreferences]
+      def alert_grouping_preferences
+        v3.alert_grouping_preferences
+      end
+
       # The alert notes resource, using its newest version (v1)
       #
       # @return [V1::AlertNotes]
@@ -579,6 +705,13 @@ module IncidentIo
       # @return [V3::AlertRoutes]
       def alert_routes
         v3.alert_routes
+      end
+
+      # The alert rules resource, using its newest version (v3)
+      #
+      # @return [V3::AlertRules]
+      def alert_rules
+        v3.alert_rules
       end
 
       # The alert sources resource, using its newest version (v2)
@@ -616,11 +749,11 @@ module IncidentIo
         v1.api_keys
       end
 
-      # The call routes resource, using its newest version (v2)
+      # The call routes resource, using its newest version (v3)
       #
-      # @return [V2::CallRoutes]
+      # @return [V3::CallRoutes]
       def call_routes
-        v2.call_routes
+        v3.call_routes
       end
 
       # The call sessions resource, using its newest version (v2)
@@ -658,18 +791,25 @@ module IncidentIo
         v2.custom_fields
       end
 
-      # The escalation path templates resource, using its newest version (v2)
+      # The escalation path templates resource, using its newest version (v3)
       #
-      # @return [V2::EscalationPathTemplates]
+      # @return [V3::EscalationPathTemplates]
       def escalation_path_templates
-        v2.escalation_path_templates
+        v3.escalation_path_templates
       end
 
-      # The escalations resource, using its newest version (v2)
+      # The escalation paths resource, using its newest version (v3)
       #
-      # @return [V2::Escalations]
+      # @return [V3::EscalationPaths]
+      def escalation_paths
+        v3.escalation_paths
+      end
+
+      # The escalations resource, using its newest version (v3)
+      #
+      # @return [V3::Escalations]
       def escalations
-        v2.escalations
+        v3.escalations
       end
 
       # The follow ups resource, using its newest version (v3)
@@ -677,6 +817,13 @@ module IncidentIo
       # @return [V3::FollowUps]
       def follow_ups
         v3.follow_ups
+      end
+
+      # The glossary entries resource, using its newest version (v2)
+      #
+      # @return [V2::GlossaryEntries]
+      def glossary_entries
+        v2.glossary_entries
       end
 
       # The heartbeat resource, using its newest version (v2)
@@ -698,6 +845,13 @@ module IncidentIo
       # @return [V1::IncidentAttachments]
       def incident_attachments
         v1.incident_attachments
+      end
+
+      # The incident forms resource, using its newest version (v3)
+      #
+      # @return [V3::IncidentForms]
+      def incident_forms
+        v3.incident_forms
       end
 
       # The incident memberships resource, using its newest version (v1)
@@ -805,6 +959,20 @@ module IncidentIo
         v1.maintenance_windows
       end
 
+      # The managed resources resource, using its newest version (v2)
+      #
+      # @return [V2::ManagedResources]
+      def managed_resources
+        v2.managed_resources
+      end
+
+      # The on call notification pauses resource, using its newest version (v2)
+      #
+      # @return [V2::OnCallNotificationPauses]
+      def on_call_notification_pauses
+        v2.on_call_notification_pauses
+      end
+
       # The pay configs resource, using its newest version (v2)
       #
       # @return [V2::PayConfigs]
@@ -868,11 +1036,25 @@ module IncidentIo
         v1.severities
       end
 
+      # The status page components resource, using its newest version (v2)
+      #
+      # @return [V2::StatusPageComponents]
+      def status_page_components
+        v2.status_page_components
+      end
+
       # The status pages resource, using its newest version (v2)
       #
       # @return [V2::StatusPages]
       def status_pages
         v2.status_pages
+      end
+
+      # The team grouping preferences resource, using its newest version (v3)
+      #
+      # @return [V3::TeamGroupingPreferences]
+      def team_grouping_preferences
+        v3.team_grouping_preferences
       end
 
       # The teams resource, using its newest version (v3)

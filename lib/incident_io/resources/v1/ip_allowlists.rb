@@ -28,7 +28,7 @@ module IncidentIo
 
         # Update the IP allowlist for your organisation
         #
-        # Endpoint: `PUT /v1/ip_allowlists`. Scopes: security_settings.update.
+        # Endpoint: `PUT /v1/ip_allowlists`. Scopes: ip_allowlists.update.
         #
         # @param allowlist [Array<Models::IPAllowlistItemV1, Hash>] A list of IP addresses or CIDR prefixes to allow.
         # @param enabled [Boolean] Whether this IP allowlist is enabled or not.
